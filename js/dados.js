@@ -79,6 +79,10 @@ const ANOS = [
     frase: 'Temporada nova, com a vaga no mundial da Grécia já garantida.', feitos: [] }
 ];
 
+// Todos juntos, na ordem da foto e da barra de nomes: os principais no meio, os demais nos cantos.
+const TODOS = { ano: 'Todos', titulo: 'Ares', equipe: ['raisla', 'ian', 'tomas', 'alex', 'fernando', 'jeffersson', 'alan'],
+  frase: 'As pessoas que construíram a Ares, desde 2019. Escolha um nome para conhecer a história.', feitos: [] };
+
 const LUGARES = {
   catole: ['Catolé do Rocha', -37.747, -6.344], cajazeiras: ['Cajazeiras', -38.557, -6.89],
   salvador: ['Salvador', -38.5, -12.97], goiania: ['Goiânia', -49.25, -16.68], saopaulo: ['São Paulo', -46.63, -23.55],
