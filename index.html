@@ -12,14 +12,14 @@
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=35">
+<link rel="stylesheet" href="style.css?v=37">
 </head>
 <body>
 <a class="skip" href="#historia">Ir para o conteúdo</a>
 <header class="topo">
   <a class="marca" href="#inicio"><img src="assets/logo.webp" alt="" width="30" height="31">Team Ares</a>
   <nav aria-label="Seções">
-    <a href="#historia">História</a><a href="#equipe">Equipe</a><a href="#titulos">Títulos</a><a href="#hall">Hall<span> da Fama</span></a><a href="#integrantes">Integrantes</a><a href="#imprensa">Imprensa</a><a href="#contato">Contato</a>
+    <a href="#historia">História</a><a href="#equipe">Equipe</a><a href="#titulos">Títulos</a><a href="#hall">Hall<span> da Fama</span></a><a href="#imprensa">Imprensa</a><a href="#contato">Contato</a>
   </nav>
 </header>
 
@@ -63,9 +63,12 @@
   <section id="hall">
     <div class="historia">
       <h2>Hall da Fama</h2>
-      <div aria-live="polite">
-        <p class="frase"></p>
-        <ul class="feitos"></ul>
+      <div class="textos" aria-live="polite">
+        <div class="do-ano">
+          <p class="frase"></p>
+          <ul class="feitos"></ul>
+        </div>
+        <div class="ficha"></div>
       </div>
     </div>
     <div class="formacao">
@@ -74,14 +77,7 @@
     </div>
     <ul class="nomes"></ul>
     <div class="anos" role="group" aria-label="Escolha o ano da equipe"></div>
-  </section>
-
-  <section id="integrantes">
-    <div class="chama">
-      <h2>Quem faz a Ares</h2>
-      <p>As pessoas que construíram a equipe, por ordem de chegada. Clique para conhecer cada uma.</p>
-    </div>
-    <ul class="mural"></ul>
+    <div class="elenco" role="group" aria-label="Escolha um integrante"></div>
   </section>
 
   <section id="imprensa">
@@ -114,14 +110,13 @@
   </div>
 </footer>
 
-<script src="js/dados.js?v=35"></script>
-<script src="js/base.js?v=35"></script>
-<script src="js/capacete.js?v=35"></script>
-<script src="js/equipe.js?v=35"></script>
-<script src="js/historia.js?v=35"></script>
-<script src="js/hall.js?v=35"></script>
-<script src="js/integrantes.js?v=35"></script>
-<script src="js/titulos.js?v=35"></script>
-<script src="js/imprensa.js?v=35"></script>
+<script src="js/dados.js?v=37"></script>
+<script src="js/base.js?v=37"></script>
+<script src="js/capacete.js?v=37"></script>
+<script src="js/equipe.js?v=37"></script>
+<script src="js/historia.js?v=37"></script>
+<script src="js/hall.js?v=37"></script>
+<script src="js/titulos.js?v=37"></script>
+<script src="js/imprensa.js?v=37"></script>
 </body>
 </html>
