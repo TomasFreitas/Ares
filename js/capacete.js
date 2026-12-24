@@ -1,5 +1,5 @@
-// Capacete da logo esculpido em 3D, em WebGL2 puro: casco oco, chapas com altura e chanfro, sulcos fundos e
-// sombra projetada. As cores são as da logo. Malha e altura saem de ferramentas/capacete.py.
+// Capacete da logo esculpido em 3D, em WebGL2 puro: casco oco, chapas com altura, sulcos fundos e sombra
+// projetada. A pintura é chapada, nas cores do site: cada chapa tem um tom na luz e outro na sombra, com corte seco. Malha e altura saem de ferramentas/capacete.py.
 (async () => {
   const tela = $('#capacete'), hero = $('.hero');
   const semDesenho = () => { tela.hidden = true; $('.reserva').hidden = false; };
@@ -57,19 +57,6 @@
       for (int i = 0; i < 9; i++) t += texture(mapa, vec3(s.xy + (vec2(i % 3, i / 3) - 1.) * 1.7 / 1024., s.z - .003));
       return t / 9.;
     }
-    // estúdio: caixas de luz que aparecem no reflexo do metal acetinado
-    float caixa(vec3 r, vec3 c, vec3 lado, vec2 t, float b){
-      float d = dot(r, c); if (d < .02) return 0.;
-      vec2 p = abs(vec2(dot(r, lado), dot(r, cross(c, lado))) / d), m = 1. - smoothstep(t - b, t + b, p);
-      return m.x * m.y;
-    }
-    vec3 estudio(vec3 r, float b, float s){
-      vec3 c = mix(vec3(.05), vec3(.30, .31, .33), smoothstep(-.6, 1., r.y));
-      c += vec3(1., .985, .96) * 1.9 * s * caixa(r, normalize(vec3(-.55, .60, .58)), normalize(vec3(.72, 0., .69)), vec2(.75, .5), b);
-      c += vec3(.90, .95, 1.) * 1.5 * caixa(r, normalize(vec3(.94, .25, .1)), normalize(vec3(-.1, 0., .99)), vec2(.22, 1.2), b * .7);
-      c += vec3(.90, .95, 1.) * .7 * caixa(r, normalize(vec3(-.96, .0, -.2)), normalize(vec3(.2, 0., -.98)), vec2(.18, 1.2), b * .7);
-      return c;
-    }
     // relevo: anda pela altura na direção do olhar, para o sulco ter fundo de verdade
     float nivel; vec2 tam;
     float alt(vec2 c){ return textureLod(arte, c, nivel).g; }
@@ -84,19 +71,13 @@
       for (int i = 1; i <= 8; i++) { float k = float(i) / 8.; s = min(s, 1. - clamp((alt(c + passo * k * (1. - h)) - h - k * (1. - h)) * 3.5, 0., 1.)); }
       return s;
     }
-    vec3 acende(vec3 cor, vec3 N, float s, float ao, float metal, float b){
-      vec3 V = normalize(vec3(0., 0., 6.) - q), L = normalize(SOL), R = reflect(-V, N);
-      float nv = max(dot(N, V), 0.), f = pow(1. - nv, 5.);
-      float escuro = smoothstep(.0, .06, max(cor.r, cor.g));
-      vec3 difusa = cor * (s * max(dot(N, L), 0.) * 1.15 + .15 + .10 * N.y + .22 * max(dot(N, normalize(vec3(.8, .1, .5))), 0.));
-      vec3 reflexo = estudio(R, b, mix(.15, 1., s)) * (mix(vec3(.045) * step(.7, metal), cor, metal) * mix(.32, 1., escuro) + f * .25 * mix(cor, vec3(mix(.25, 1., escuro)), step(.7, metal)));
-      return (difusa * (1. - metal * .55) + reflexo) * ao;
-    }
-    vec3 revela(vec3 c){ return pow(1. - exp(-c * 1.35), vec3(1. / 2.2)); }
+    // divide luz e sombra num corte seco, sem serrilhado
+    float chapa(float v, float m){ float f = clamp(fwidth(v), .002, .1) * .8; return smoothstep(m - f, m + f, v); }
+    const vec3 PRETO = vec3(.039, .039, .043);
     void prepara(vec2 c){ tam = vec2(textureSize(arte, 0)); vec2 a = dFdx(c) * tam, b = dFdy(c) * tam; nivel = max(0., .5 * log2(max(dot(a, a), dot(b, b)))); }`;
   const CASCO = BASE + `
     void main(){
-      if (traco > 0.) { saida = vec4(vec3(.02), 1.) * some; return; }
+      if (traco > 0.) { saida = vec4(PRETO, 1.) * some; return; }
       const vec2 ESC = vec2(1. / 1.5707963, -1. / 1.68); const float PROF = .044;
       vec3 N = normalize(no), V = normalize(vec3(0., 0., 6.) - q), L = normalize(SOL);
       vec3 T = normalize(vec3(nm.z, 0., -nm.x) + 1e-5), B = cross(normalize(nm), T), lado = vec3(espelho, 1., 1.);
@@ -104,20 +85,17 @@
       prepara(ch);
       float fora = smoothstep(.80, .97, luz.y), corteFace = smoothstep(.15, .45, luz.y);
       vec2 c = fundo(ch, vec3(dot(V, T), dot(V, B), dot(V, N)), ESC, PROF * fora);
-      vec2 e = vec2(1.2 * exp2(nivel)) / tam;
-      vec2 g = vec2(alt(c + vec2(e.x, 0.)) - alt(c - vec2(e.x, 0.)), alt(c + vec2(0., e.y)) - alt(c - vec2(0., e.y))) / (2. * e) * ESC * PROF * fora;
-      vec3 M = normalize(N - T * clamp(g.x, -1.6, 1.6) - B * clamp(g.y, -1.6, 1.6)), t = texture(arte, c).rgb;
+      vec3 t = texture(arte, c).rgb;
       float s = projetada(N) * mix(1., sulco(c, vec3(dot(L, T), dot(L, B), dot(L, N)), ESC, PROF), fora);
-      vec3 cor = mix(vec3(.007, .007, .009), vec3(.082, .086, .096), corte(t.b));
-      cor = mix(cor, vec3(.400, .412, .440), corte(t.r));
-      cor = mix(vec3(.012, .012, .015), cor, fora);                       // espessura da chapa e trilho da crista: preto
-      cor = mix(vec3(.016, .017, .021), cor, corteFace);                  // lado de dentro
-      float ao = mix(.30, 1., smoothstep(.05, .85, luz.x)) * mix(1., mix(.40, 1., smoothstep(0., .42, t.g)), fora);
-      saida = vec4(revela(acende(cor, M, s, ao, .75, .34)), 1.) * some;
+      float luzes = chapa(dot(N, L) * .5 + .5, .60) * chapa(s, .5);
+      vec3 clara = mix(vec3(.667, .690, .729), vec3(1.), luzes), media = mix(vec3(.333, .349, .384), vec3(.549, .569, .612), luzes);
+      vec3 cor = mix(mix(PRETO, media, corte(t.b)), clara, corte(t.r));
+      // espessura da chapa, trilho da crista e lado de dentro: preto
+      saida = vec4(mix(PRETO, cor, step(.5, fora) * step(.5, corteFace)), 1.) * some;
     }`;
   const CRISTA = BASE + `
     void main(){
-      if (traco > 0.) { saida = vec4(vec3(.02), 1.) * some; return; }
+      if (traco > 0.) { saida = vec4(PRETO, 1.) * some; return; }
       const vec2 ESC = vec2(1. / 2.20, -1. / 2.30); const float PROF = .050;
       vec2 c = vec2((o.z + 1.15) / 2.20, (1.25 - o.y) / 2.30);
       vec3 N = normalize(no), V = normalize(vec3(0., 0., 6.) - q), L = normalize(SOL), lado = vec3(espelho, 1., 1.);
@@ -125,18 +103,13 @@
       prepara(c);
       float plana = smoothstep(.45, .75, nm.x);
       c = fundo(c, vec3(dot(V, T), dot(V, B), dot(V, F)), ESC, PROF * plana);
-      vec2 e = vec2(1.2 * exp2(nivel)) / tam;
-      vec2 g = vec2(alt(c + vec2(e.x, 0.)) - alt(c - vec2(e.x, 0.)), alt(c + vec2(0., e.y)) - alt(c - vec2(0., e.y))) / (2. * e) * ESC * PROF * plana;
-      vec3 M = normalize(N - T * clamp(g.x, -1.3, 1.3) - B * clamp(g.y, -1.3, 1.3)), t = texture(arte, c).rgb;
-      // frente e dorso: gomos no sentido dos fios
-      float x = abs(o.x) * 34., gomo = cos(x) * (1. - plana), fenda = smoothstep(.35, 1., .5 - .5 * sin(x)) * (1. - plana);
-      M = normalize(M + F * gomo * .35);
+      vec3 t = texture(arte, c).rgb;
+      // frente e dorso: fendas no sentido dos fios
+      float x = abs(o.x) * 34., fenda = smoothstep(.35, 1., .5 - .5 * sin(x)) * (1. - plana);
       float s = projetada(N) * mix(1., sulco(c, vec3(dot(L, T), dot(L, B), dot(L, F)), ESC, PROF), plana);
-      vec3 cor = mix(vec3(.300, .001, .010), vec3(.900, .001, .018), max(corte(t.r) * plana, 0.));
-      cor = mix(vec3(.012, .004, .005), cor, max(corte(t.b), 1. - plana));
-      cor *= 1. - fenda * .8;
-      float ao = mix(.35, 1., smoothstep(.05, .8, luz.x)) * mix(.5, 1., smoothstep(.1, .8, t.g));
-      saida = vec4(revela(acende(cor, M, s, ao, .62, .5)), 1.) * some;
+      float luzes = chapa(dot(N, L) * .5 + .5, .42) * chapa(s, .5);
+      vec3 cor = mix(vec3(.50, .035, .070), vec3(.784, .063, .118), max(corte(t.r) * plana, 1. - plana) * luzes);
+      saida = vec4(mix(PRETO, cor, max(corte(t.b), 1. - plana) * (1. - step(.55, fenda))), 1.) * some;
     }`;
   function programa(vert, frag, nomes) {
     const prog = gl.createProgram();
@@ -189,10 +162,10 @@
   let gx = calmo ? POSE : POSE - 1.3, gy = 0, vx = 0, vy = 0, alvoX = POSE, alvoY = 0, dentro = false, pega = null;
   function ajusta() {
     larg = tela.clientWidth; alt = tela.clientHeight;
-    const dpr = Math.min(devicePixelRatio, 2), largo = larg > 760;
+    const largo = larg > 760, dpr = largo ? 2 : Math.min(devicePixelRatio, 2); // no computador, sempre em dobro: corte limpo
     tela.width = larg * dpr; tela.height = alt * dpr;
     gl.viewport(0, 0, tela.width, tela.height);
-    escala = Math.min(largo ? .68 : .60, larg / alt * (largo ? .8 : 1.0)); cy = largo ? -.05 : -.10;
+    escala = Math.min(largo ? .74 : .60, larg / alt * (largo ? .8 : 1.0)); cy = largo ? -.05 : -.10;
     if (calmo) quadro(0);
   }
   const limita = (v, m) => m * Math.tanh(v / m); // endurece perto do limite, sem batente seco
@@ -240,7 +213,7 @@
         gl.uniform1f(u.escala, escala); gl.uniform1f(u.some, calmo ? 1 : Math.min(1, s / .5));
         gl.uniform2f(u.giro, gx, gy); gl.uniform2f(u.prop, alt / larg, 1); gl.uniform2f(u.centro, 0, cy);
         // na cena, cada metade ganha antes o contorno: um fio maior e do avesso
-        for (const espelho of [1, -1]) for (const traco of passe ? [0] : [.007, 0]) {
+        for (const espelho of [1, -1]) for (const traco of passe ? [0] : [.012, 0]) {
           gl.uniform1f(u.espelho, espelho); gl.uniform1f(u.traco, traco);
           gl.frontFace((espelho > 0) === (traco > 0) ? gl.CW : gl.CCW);
           gl.drawElements(gl.TRIANGLES, indices, gl.UNSIGNED_SHORT, 0);
