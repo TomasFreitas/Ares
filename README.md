@@ -4,7 +4,7 @@ Site do Team Ares, equipe de robótica do Sertão da Paraíba, 25 vezes campeã 
 
 ## O que tem
 
-- **Início:** o capacete da equipe em 3D, feito de 35 mil pontos que reagem ao cursor. Um clique desmonta e monta de novo.
+- **Início:** o capacete da equipe em 3D, feito de 35 mil pontos. Gira com o cursor e, ao arrastar, gira mais e volta com mola.
 - **Hall da Fama:** a formação de cada ano, de 2019 até hoje, com a frase e os destaques da temporada.
 - **Títulos:** uma lança para cada conquista. As setas do teclado também percorrem as lanças.
 - **Arena:** sumô, resgate e cabo de guerra em versões jogáveis.

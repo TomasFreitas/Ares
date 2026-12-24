@@ -15,7 +15,7 @@
     campo.append(grupo);
   }
   const texto = t => [t[2], t[3], t[0]].filter(Boolean).join(' · ');
-  let ativa = -1, mexeu = false, visivel = false, relogio;
+  let ativa = -1, mexeu = false, visivel = false;
 
   function mostra(i) {
     if (i === ativa || !lancas[i]) return;
@@ -49,25 +49,10 @@
   });
   campo.addEventListener('pointerleave', () => { onda(ativa); mexeu = false; });
 
-  // o total conta de 0 a 25 e as lanças se apresentam sozinhas até alguém mexer
-  let contou = calmo;
-  function conta() {
-    contou = true;
-    const t0 = performance.now();
-    (function passo(t) {
-      const k = Math.min(1, Math.max(0, (t - t0) / 1300));
-      total.textContent = Math.round(TITULOS.length * (1 - (1 - k) ** 3));
-      if (k < 1) requestAnimationFrame(passo);
-    })(t0);
-  }
+  // as lanças se apresentam sozinhas até alguém mexer
   total.textContent = TITULOS.length;
-  aoVer(campo, v => {
-    visivel = v;
-    if (!v) return;
-    campo.classList.add('visto');
-    if (!contou) conta();
-  });
-  relogio = setInterval(() => { if (visivel && !mexeu && !calmo && !campo.contains(document.activeElement)) mostra((ativa + 1) % lancas.length); }, 2600);
+  aoVer(campo, v => { visivel = v; if (v) campo.classList.add('visto'); });
+  setInterval(() => { if (visivel && !mexeu && !calmo && !campo.contains(document.activeElement)) mostra((ativa + 1) % lancas.length); }, 2600);
   reserva(nome, TITULOS.map(t => t[1]));
   reserva(onde, TITULOS.map(texto));
   mostra(lancas.length - 2);

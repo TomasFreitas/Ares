@@ -14,7 +14,7 @@
 
   const VERT = `
     attribute vec3 p; attribute vec3 c; attribute float r;
-    uniform float t, junta, rola, dpr, alt; uniform vec2 giro, prop, mouse, centro; uniform float escala;
+    uniform float junta, dpr, alt, sombra, escala; uniform vec2 giro, prop, centro;
     varying vec4 cor;
     float h(float n){ return fract(sin(n * 91.7) * 4375.5); }
     void main(){
@@ -22,20 +22,17 @@
       vec3 longe = normalize(vec3(h(r + p.x) - .5, h(r + p.y + 3.) - .5, h(p.x + p.y + 7.) - .5) + 1e-4);
       float k = clamp(junta * 1.7 - r * .7, 0., 1.); k = 1. - pow(1. - k, 3.);
       q = mix(longe * (1.4 + r * 1.8), q, k);
-      q += longe * rola * rola * 1.7;
-      q += .006 * sin(t * 1.3 + vec3(r * 40., r * 31., r * 23.));
+      q.z -= .16; // gira em torno do meio do capacete
       float a = giro.x, b = giro.y;
-      q.xz = mat2(cos(a), sin(a), -sin(a), cos(a)) * q.xz;
-      q.yz = mat2(cos(b), -sin(b), sin(b), cos(b)) * q.yz;
-      vec2 d = q.xy - mouse; float perto = smoothstep(.42, 0., length(d));
-      q.xy += normalize(d + 1e-4) * perto * (.05 + .13 * r);
-      q.z += perto * .35 * r;
+      q.xz = mat2(cos(a), -sin(a), sin(a), cos(a)) * q.xz;
+      q.yz = mat2(cos(b), sin(b), -sin(b), cos(b)) * q.yz;
       float w = 3.4 - q.z;
       gl_Position = vec4((q.xy * 3.4 / w * escala + centro) * prop, -q.z * .2, 1.);
-      gl_PointSize = max(1., dpr * alt * escala * .0052 * 3.4 / w);
-      float luz = smoothstep(1.3, 0., length(q.xy - mouse));
-      vec3 base = c * 1.12 + c * c * .35;
-      cor = vec4(base * (.72 + .75 * luz) + vec3(.5, .02, .05) * perto, (1. - rola) * mix(.25, 1., k));
+      gl_PointSize = max(1., dpr * alt * escala * mix(.0056, .03, sombra) * 3.4 / w);
+      // a luz corre pelo metal conforme ele gira
+      float luz = smoothstep(1.1, 0., length(q.xy - vec2(a * -1.1, .35 + b)));
+      vec3 base = (c * 1.12 + c * c * .35) * (.72 + .5 * luz);
+      cor = mix(vec4(base, mix(.25, 1., k)), vec4(0., 0., 0., pow(k, 8.)), sombra);
     }`;
   const FRAG = `
     precision mediump float; varying vec4 cor;
@@ -59,52 +56,61 @@
     gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, tam, tipo, true, 10, ini);
   });
   gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-  const u = Object.fromEntries(['t', 'junta', 'rola', 'dpr', 'alt', 'giro', 'prop', 'mouse', 'centro', 'escala'].map(n => [n, gl.getUniformLocation(prog, n)]));
+  const u = Object.fromEntries(['junta', 'dpr', 'alt', 'giro', 'prop', 'centro', 'escala', 'sombra'].map(n => [n, gl.getUniformLocation(prog, n)]));
   const total = dados.byteLength / 10;
 
-  let larg = 1, alt = 1, dpr = 1, cx = 0, cy = 0, escala = .7;
-  let mx = 9, my = 9, amx = 9, amy = 9, gx = -.35, gy = 0, inicio = 0, visivel = true, toque = -Infinity;
+  let larg = 1, alt = 1, dpr = 1, cy = 0, escala = .7, inicio = 0, visivel = true;
+  let gx = .5, gy = 0, vx = 0, vy = 0, alvoX = 0, alvoY = 0, dentro = false, pega = null;
   function ajusta() {
     larg = tela.clientWidth; alt = tela.clientHeight; dpr = Math.min(devicePixelRatio, 2);
     tela.width = larg * dpr; tela.height = alt * dpr;
     gl.viewport(0, 0, tela.width, tela.height);
-    // no computador fica à direita do nome; no celular, centrado na faixa de cima
-    const largo = innerWidth > 920;
-    cx = largo ? Math.min(.44 * larg, 500) / alt * .98 : 0; cy = largo ? .03 : 0;
-    escala = largo ? .78 : Math.min(.86, larg / alt * .92);
+    const largo = larg > 760;
+    escala = Math.min(largo ? .8 : .66, larg / alt * (largo ? .8 : 1.02)); cy = largo ? -.05 : -.08;
     if (calmo) quadro(0);
   }
-  // cursor em coordenadas do capacete
-  const aponta = e => {
-    const r = tela.getBoundingClientRect();
-    mx = (((e.clientX - r.left) / r.width * 2 - 1) * larg / alt - cx) / escala;
-    my = ((1 - (e.clientY - r.top) / r.height * 2) - cy) / escala;
-    if (e.pointerType !== 'mouse') toque = performance.now();
-  };
+  const limita = (v, m) => m * Math.tanh(v / m); // endurece perto do limite, sem batente seco
+  // passar o cursor vira o capacete; segurar e arrastar vira mais, e soltar devolve com mola
+  hero.addEventListener('pointermove', e => {
+    if (pega) {
+      alvoX = limita(pega.gx + (e.clientX - pega.x) * .007, 1.05);
+      alvoY = limita(pega.gy + (e.clientY - pega.y) * .005, .5);
+    } else if (e.pointerType === 'mouse') {
+      dentro = true;
+      alvoX = (e.clientX / innerWidth * 2 - 1) * .7;
+      alvoY = ((e.clientY - tela.getBoundingClientRect().top) / alt * 2 - 1) * .28;
+    }
+    if (calmo) { gx = alvoX; gy = alvoY; quadro(0); }
+  });
+  hero.addEventListener('pointerleave', () => { if (!pega) dentro = false; });
+  tela.addEventListener('pointerdown', e => {
+    pega = { x: e.clientX, y: e.clientY, gx, gy };
+    try { tela.setPointerCapture(e.pointerId); } catch {}
+  });
+  const solta = () => { pega = null; dentro = false; };
+  tela.addEventListener('pointerup', solta); tela.addEventListener('pointercancel', solta);
+
   function quadro(agora) {
     inicio ||= agora;
-    const s = (agora - inicio) / 1000, parado = agora - toque > 2500 && (matchMedia('(hover: none)').matches || mx === 9);
-    // sem mouse, a luz passeia sozinha
-    const ax = parado ? .7 * Math.sin(s * .7) : mx, ay = parado ? .5 * Math.sin(s * .9) : my;
-    if (amx === 9) { amx = ax; amy = ay; }
-    amx += (ax - amx) * .1; amy += (ay - amy) * .1;
-    const alvo = Math.max(-1.6, Math.min(1.6, ax));
-    gx += (alvo * .3 + Math.sin(s * .5) * .12 - gx) * .05;
-    gy += (Math.max(-1, Math.min(1, ay)) * -.16 - gy) * .05;
+    const s = (agora - inicio) / 1000;
+    if (!calmo) {
+      // sem ninguém mexendo, balança devagar
+      const ax = pega || dentro ? alvoX : Math.sin(s * .6) * .38, ay = pega || dentro ? alvoY : Math.sin(s * .43) * .06;
+      const forca = pega ? .16 : .035, freio = pega ? .6 : .86;
+      vx = (vx + (ax - gx) * forca) * freio; vy = (vy + (ay - gy) * forca) * freio;
+      gx += vx; gy += vy;
+    }
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    gl.uniform1f(u.t, s); gl.uniform1f(u.junta, calmo ? 1 : Math.min(1, s / 2.4));
-    gl.uniform1f(u.rola, calmo ? 0 : Math.min(1, Math.max(0, scrollY / (hero.offsetHeight * .85))));
+    gl.uniform1f(u.junta, calmo ? 1 : Math.min(1, s / 1.8));
     gl.uniform1f(u.dpr, dpr); gl.uniform1f(u.alt, alt); gl.uniform1f(u.escala, escala);
-    gl.uniform2f(u.giro, calmo ? .2 : gx, calmo ? 0 : gy); gl.uniform2f(u.prop, alt / larg, 1);
-    gl.uniform2f(u.mouse, calmo ? .4 : amx, calmo ? .4 : amy); gl.uniform2f(u.centro, cx, cy);
-    gl.drawArrays(gl.POINTS, 0, total);
+    gl.uniform2f(u.giro, gx, gy); gl.uniform2f(u.prop, alt / larg, 1); gl.uniform2f(u.centro, 0, cy);
+    // primeiro um fundo preto, para o nome não vazar entre os pontos; depois o capacete
+    gl.depthMask(false); gl.uniform1f(u.sombra, 1); gl.drawArrays(gl.POINTS, 0, total);
+    gl.depthMask(true); gl.uniform1f(u.sombra, 0); gl.drawArrays(gl.POINTS, 0, total);
   }
+  if (calmo) gx = 0;
   new ResizeObserver(ajusta).observe(tela); ajusta();
   if (calmo) return;
-  hero.addEventListener('pointermove', aponta);
-  hero.addEventListener('pointerdown', aponta);
-  // clicar no capacete desmonta e monta de novo
-  tela.addEventListener('click', () => { if (Math.hypot(mx, my) < 1) inicio = performance.now() - 500; });
   aoVer(hero, v => { visivel = v; }, 0);
   (function roda(agora) { requestAnimationFrame(roda); if (visivel && agora) quadro(agora); })(0);
 })();
