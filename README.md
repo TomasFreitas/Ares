@@ -4,11 +4,10 @@ Site do Team Ares, equipe de robótica do Sertão da Paraíba, 25 vezes campeã 
 
 ## O que tem
 
-- **Início:** o capacete da logo em 3D, oco e com acabamento de ilustração. Vira com o cursor; arrastando, dá a volta inteira e volta com mola.
+- **Início:** o capacete da logo em 3D, oco e esculpido. Vira com o cursor; arrastando, dá a volta inteira e volta com mola.
 - **Hall da Fama:** a formação de cada ano, de 2019 até hoje, com a frase e os destaques da temporada.
-- **Títulos:** uma lança para cada conquista. As setas do teclado também percorrem as lanças.
-- **Arena:** sumô, resgate e cabo de guerra em versões jogáveis.
-- **Na imprensa:** as matérias sobre a equipe, com link para a fonte.
+- **Títulos:** o total e um placar por prova, que abre para mostrar cada conquista.
+- **Na imprensa:** a matéria mais recente em destaque, uma fala da equipe e as demais matérias, com link para a fonte.
 - **Contato:** o caminho para apoiar a viagem ao mundial.
 
 ## Como rodar

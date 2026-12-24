@@ -14,10 +14,13 @@ const PESSOAS = {
 };
 
 // `equipe` segue a ordem em que as pessoas aparecem, da esquerda para a direita.
+// Ano sem equipe leva `pausa`: a palavra ocupa o lugar das pessoas.
 const ANOS = [
   { ano: 2019, equipe: ['ketellyn', 'alex', 'ian'],
     frase: 'Ian e Ketellyn abrem o caminho. A Ares estreia na Olimpíada Brasileira de Robótica e já sobe ao pódio.',
     feitos: ['3º lugar na etapa regional da OBR', 'Melhor Escola Pública na final estadual da OBR'] },
+  { ano: 2020, equipe: [], pausa: 'Pandemia', frase: 'O ano em que tudo parou.', feitos: [] },
+  { ano: 2021, equipe: [], pausa: 'Pandemia', frase: 'Mais um ano de espera. A volta vem em 2022, com uma formação nova.', feitos: [] },
   { ano: 2022, equipe: ['alan', 'fernando', 'alex', 'tomas', 'iancarlos'],
     frase: 'Três estudantes do interior do Rio Grande do Norte cruzam a divisa para estudar no IFPB de Catolé do Rocha. Nasce a formação que começa a vencer.',
     feitos: ['3º lugar na etapa estadual da OBR', '2º lugar na Viagem ao Centro da Terra, International Tournament of Robots', 'Vice-campeã na Viagem ao Centro da Terra, Torneio Juvenil de Robótica'] },
@@ -66,6 +69,7 @@ const TITULOS = [
 ];
 
 // A manchete é o título da matéria. `trecho` é citação literal; `quem`, o autor da fala (ou nada, se for do texto).
+// A primeira matéria abre a seção. A que tem `fala: true` aparece como citação em destaque.
 const IMPRENSA = [
   { veiculo: 'CBN Paraíba', data: '18 dez 2026', url: 'https://cbnparaiba.com.br/estudante-do-sertao-paraibano-conquista-ouro-em-robotica-e-vai-representar-o-brasil-na-grecia/',
     manchete: 'Estudante do sertão paraibano conquista ouro em robótica e vai representar o Brasil na Grécia',
@@ -91,7 +95,7 @@ const IMPRENSA = [
     trecho: 'Conseguimos compreender que a vitória só vem com muita batalha e esforço, e que persistir é o mais importante.', quem: 'Tomás Freitas, capitão' },
   { veiculo: 'Governo da Paraíba', data: '3 set 2023', url: 'https://fundac.pb.gov.br/diretas/secretaria-da-ciencia-tecnologia-inovacao-e-ensino-superior/noticias/estudantes-mostram-talento-e-conhecimento-na-olimpiada-brasileira-de-robotica',
     manchete: 'Estudantes mostram talento e conhecimento na Olimpíada Brasileira de Robótica',
-    trecho: 'Começamos a rodada da regional em 10º lugar e terminamos campeões estaduais.', quem: 'Tomás Freitas, capitão' },
+    fala: true, trecho: 'Começamos a rodada da regional em 10º lugar e terminamos campeões estaduais.', quem: 'Tomás Freitas, capitão' },
   { veiculo: 'Governo da Paraíba', data: '1 set 2023', url: 'https://fundac.pb.gov.br/diretas/secretaria-da-ciencia-tecnologia-inovacao-e-ensino-superior/noticias/etapa-estadual-da-obr-classifica-quatro-equipes-para-competicao-nacional',
     manchete: 'Etapa estadual da OBR classifica quatro equipes para competição nacional',
     trecho: 'Todo mundo se ajuda. Se não for assim, o negócio não anda para canto nenhum.', quem: 'Tomás Freitas, capitão' },
