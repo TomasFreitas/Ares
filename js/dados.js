@@ -13,9 +13,9 @@ const PESSOAS = {
 
 // A formação de 2027, da esquerda para a direita, com o capitão no meio.
 const EQUIPE = [
-  { id: 'fernando', papel: 'Programador', texto: 'Responsável pela programação dos robôs.' },
-  { id: 'tomas', papel: 'Engenheiro', texto: 'Atual capitão da equipe.' },
-  { id: 'alex', papel: 'Treinador', texto: 'Professor e pioneiro da robótica no sertão paraibano.' }
+  { id: 'fernando', papel: 'Programador', texto: 'Escreve o código que faz o robô ler a pista, achar o adversário e decidir sozinho o próximo movimento.' },
+  { id: 'tomas', papel: 'Engenheiro', texto: 'Atual capitão da Ares. Participa de cada robô do começo ao fim, da engenharia à programação.' },
+  { id: 'alex', papel: 'Treinador', texto: 'Pioneiro da robótica no sertão paraibano. O professor que formou a primeira Ares e hoje prepara a equipe para o mundial.' }
 ];
 
 // `equipe` é a fila da frente, da esquerda para a direita, e `atras` é a de trás. O `capitao` fica na frente de todos.
