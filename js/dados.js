@@ -26,7 +26,7 @@ const ANOS = [
     feitos: ['3º lugar na etapa regional da OBR', 'Melhor Escola Pública na final estadual da OBR'] },
   { ano: 2020, equipe: [], pausa: 'Pandemia', frase: 'O ano em que tudo parou.', feitos: [] },
   { ano: 2021, equipe: [], pausa: 'Pandemia', frase: 'Mais um ano de espera. A volta vem em 2022, com uma formação nova.', feitos: [] },
-  { ano: 2022, capitao: 'ian', equipe: ['fernando', 'ian', 'tomas'], atras: ['alan', 'alex'],
+  { ano: 2022, capitao: 'ian', equipe: ['fernando', 'ian', 'alex'], atras: ['alan'],
     frase: 'Três estudantes do interior do Rio Grande do Norte cruzam a divisa para estudar no IFPB de Catolé do Rocha. Nasce a formação que começa a vencer.',
     feitos: ['3º lugar na etapa estadual da OBR', '2º lugar na Viagem ao Centro da Terra, International Tournament of Robots', 'Vice-campeã na Viagem ao Centro da Terra, Torneio Juvenil de Robótica'] },
   { ano: 2023, capitao: 'tomas', equipe: ['fernando', 'tomas', 'alex'], atras: ['alan', 'raisla'],
