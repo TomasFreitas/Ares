@@ -30,7 +30,7 @@ Todo o conteúdo fica em [`js/dados.js`](js/dados.js):
 | --- | --- |
 | Integrantes e fotos | `PESSOAS` |
 | Equipe atual | `EQUIPE` |
-| Capítulos da história e lugares do mapa | `HISTORIA` e `LUGARES` |
+| Paradas da história (nacionais e internacionais) e lugares do mapa | `HISTORIA` e `LUGARES` |
 | Equipe, capitão, frase e destaques de cada ano | `ANOS` |
 | Títulos | `TITULOS` |
 | Matérias | `IMPRENSA` |

@@ -1,12 +1,18 @@
-// História: o mapa se afasta a cada capítulo e traça as viagens da temporada
+// História: uma parada por vez, todas no mesmo formato. A rolagem ou a barra de baixo trocam a parada e o mapa viaja junto.
 (() => {
-  const lista = $('.capitulos'), tela = $('#mapa'), g = tela.getContext('2d');
+  const secao = $('#historia'), lista = $('.capitulos'), barra = $('.paradas'), tela = $('#mapa'), g = tela.getContext('2d');
+  secao.style.setProperty('--paradas', HISTORIA.length);
   lista.append(...HISTORIA.map(c => {
-    const li = cria('li', {}, cria('b', { className: 'quando', textContent: c.ano }), cria('h3', { textContent: c.titulo }), cria('p', { textContent: c.texto }));
-    if (c.fala) li.append(cria('blockquote', {}, cria('p', { textContent: `“${c.fala}”` }), cria('cite', { textContent: c.quem })));
+    const li = cria('li', {}, cria('b', { className: 'quando', textContent: c.ano }), cria('h3', { textContent: c.feito }), cria('strong', { textContent: c.prova }), cria('p', { textContent: c.texto }));
     if (c.chamada) li.append(cria('a', { href: '#contato', textContent: c.chamada }));
     return li;
   }));
+  barra.append(...HISTORIA.map((c, i) => {
+    const b = cria('button', { type: 'button' }, cria('span', { textContent: c.ano }), cria('b', { textContent: c.parada }));
+    b.addEventListener('click', () => scrollTo({ top: inicioDaSecao() + (i + .5) * curso() / HISTORIA.length, behavior: calmo ? 'instant' : 'smooth' }));
+    return b;
+  }));
+  const botoes = [...barra.children];
   const itens = [...lista.children];
 
   const PARAIBA = '25', SANGUE = '#c8101e', PRETO = '#0a0a0b', TERRA = '#fff', BORDA = '#b4b9c2';
@@ -86,21 +92,18 @@
   const pede = () => { if (!rodando && L) { rodando = true; requestAnimationFrame(desenha); } };
   function vai(i) {
     itens.forEach((li, k) => li.classList.toggle('agora', k === i));
+    botoes.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
     tela.setAttribute('aria-label', `Mapa de ${HISTORIA[i].ano}: ${HISTORIA[i].rota.map(id => lugar[id].nome).join(', ')}`);
     if (i === atual && cam) return;
     de = cam; atual = i; inicio = performance.now();
     pede();
   }
 
-  // o capítulo que cruza a linha de leitura comanda o mapa
-  function observa() {
-    const estreito = matchMedia('(max-width:860px)').matches;
-    const o = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && vai(itens.indexOf(e.target))), { rootMargin: estreito ? '-68% 0px -32% 0px' : '-52% 0px -48% 0px' });
-    itens.forEach(li => o.observe(li));
-    return o;
-  }
-  let olho = observa();
-  matchMedia('(max-width:860px)').addEventListener('change', () => { olho.disconnect(); olho = observa(); });
+  // a posição da rolagem dentro da seção diz qual é a parada
+  const inicioDaSecao = () => secao.getBoundingClientRect().top + scrollY - 56;
+  const curso = () => secao.offsetHeight - $('.viagem').offsetHeight;
+  const observa = () => vai(Math.max(0, Math.min(HISTORIA.length - 1, Math.floor((scrollY - inicioDaSecao()) / curso() * HISTORIA.length))));
+  addEventListener('scroll', observa, { passive: true });
 
   new ResizeObserver(() => {
     dpr = Math.min(2, devicePixelRatio || 1); L = tela.clientWidth; A = tela.clientHeight;
@@ -121,5 +124,5 @@
     });
     pede();
   }).catch(() => {});
-  vai(0);
+  observa();
 })();
