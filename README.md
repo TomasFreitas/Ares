@@ -4,7 +4,7 @@ Site do Team Ares, equipe de robótica do Sertão da Paraíba, 25 vezes campeã 
 
 ## O que tem
 
-- **Início:** o capacete da equipe em 3D, feito de 64 mil pontos. Gira com o cursor e, ao arrastar, dá a volta inteira.
+- **Início:** o capacete da logo modelado em 3D. Vira com o cursor; arrastando, dá a volta inteira e volta com mola.
 - **Hall da Fama:** a formação de cada ano, de 2019 até hoje, com a frase e os destaques da temporada.
 - **Títulos:** uma lança para cada conquista. As setas do teclado também percorrem as lanças.
 - **Arena:** sumô, resgate e cabo de guerra em versões jogáveis.
@@ -36,7 +36,7 @@ O total do placar acompanha a lista de títulos. O número também aparece no te
 
 Fotos novas entram em `assets/equipe`, em WebP com fundo transparente, 668 x 1058 px. Sem foto, o site desenha uma silhueta.
 
-O capacete é gerado por `python ferramentas/capacete.py`.
+O capacete é modelado a partir da logo por `python ferramentas/capacete.py logo.png` (numpy, pillow, scipy e scikit-image).
 
 ## Fluxo de trabalho
 
