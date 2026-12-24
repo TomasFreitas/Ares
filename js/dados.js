@@ -2,10 +2,10 @@
 
 // Sem foto? Deixe `foto` de fora: o site desenha uma silhueta no lugar.
 const PESSOAS = {
-  alex: { nome: 'Alexsandro Trindade', papel: 'Treinador', foto: 'assets/equipe/alex.webp?v=3' },
-  tomas: { nome: 'Tomás Freitas', papel: 'Engenheiro', foto: 'assets/equipe/tomas.webp?v=3' },
-  fernando: { nome: 'Fernando Otto', papel: 'Programador', foto: 'assets/equipe/fernando.webp?v=3' },
-  jeffersson: { nome: 'Jeffersson Kauan', papel: 'Programador', foto: 'assets/equipe/jeffersson.webp?v=3' },
+  alex: { nome: 'Alexsandro Trindade', papel: 'Treinador', foto: 'assets/equipe/alex.webp?v=4' },
+  tomas: { nome: 'Tomás Freitas', papel: 'Engenheiro', foto: 'assets/equipe/tomas.webp?v=4' },
+  fernando: { nome: 'Fernando Otto', papel: 'Programador', foto: 'assets/equipe/fernando.webp?v=4' },
+  jeffersson: { nome: 'Jeffersson Kauan', papel: 'Programador', foto: 'assets/equipe/jeffersson.webp?v=4' },
   raisla: { nome: 'Raisla Fernandes', papel: 'Integrante' },
   alan: { nome: 'Alan Brito', papel: 'Integrante' },
   ian: { nome: 'Ian Andrade', papel: 'Integrante' }

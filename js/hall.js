@@ -3,7 +3,7 @@
   const palco = $('.formacao'), pessoas = $('.pessoas'), nomes = $('.nomes'), anos = $('.anos'), fundo = $('.ano-fundo');
   const pausa = palco.appendChild(cria('p', { className: 'pausa' }));
   const frase = $('#hall .frase'), lista = $('#hall .feitos');
-  const SILHUETA = `<svg viewBox="0 0 668 1058" aria-hidden="true"><path d="M334 62c-86 0-134 62-132 156 1 88 34 152 60 178v62C200 486 96 510 50 566 14 612 0 700 0 800v258h668V800c0-100-14-188-50-234-46-56-150-80-212-108v-62c26-26 59-90 60-178 2-94-46-156-132-156z"/></svg>`;
+  const SILHUETA = `<svg viewBox="0 0 668 740" aria-hidden="true"><path d="M334 62c-86 0-134 62-132 156 1 88 34 152 60 178v62C200 486 96 510 50 566 14 612 0 700 0 800v258h668V800c0-100-14-188-50-234-46-56-150-80-212-108v-62c26-26 59-90 60-178 2-94-46-156-132-156z"/></svg>`;
 
   ANOS.forEach(a => {
     const b = cria('button', { type: 'button', textContent: a.ano });
@@ -14,7 +14,7 @@
   const todas = {};
   for (const [id, p] of Object.entries(PESSOAS)) {
     const el = cria('div', { className: 'pessoa' });
-    if (p.foto) el.append(cria('img', { src: p.foto, alt: p.nome, width: 668, height: 1058, draggable: false }));
+    if (p.foto) el.append(cria('img', { src: p.foto, alt: p.nome, width: 668, height: 740, draggable: false }));
     else el.innerHTML = SILHUETA;
     el.addEventListener('pointerenter', () => acende(id));
     el.addEventListener('click', () => acende(id));
@@ -37,8 +37,8 @@
   // fila da frente lado a lado, com o capitão por cima; quem está atrás aparece nos vãos
   function posiciona() {
     const W = palco.clientWidth, H = palco.clientHeight, n = atual.equipe.length, atras = atual.atras || [];
-    const alto = H * (atras.length ? .9 : 1), larg = alto * 668 / 1058;
-    const vao = n > 1 ? Math.min(larg * (atras.length ? .9 : .84), (W - larg) / (n - 1)) : 0;
+    const alto = H * (atras.length ? .74 : .86), larg = alto * 668 / 740;
+    const vao = n > 1 ? Math.min(larg * .84, (W - larg) / (n - 1)) : 0;
     const poe = (id, x, y, e, z, i) => {
       todas[id].style.cssText = `--x:${x}px;--y:${y}px;--e:${e};height:${alto}px;width:${larg}px;z-index:${z};--atraso:${i * 60}ms`;
       todas[id].classList.toggle('tras', z < 5);
@@ -46,7 +46,7 @@
       if (li) li.style.setProperty('--x', x + 'px'), li.style.setProperty('--w', (atras.length > 1 ? vao / 2 : vao) - 8 + 'px');
     };
     atual.equipe.forEach((id, i) => poe(id, W / 2 + (i - (n - 1) / 2) * vao, 0, id === atual.capitao ? 1.05 : .97, id === atual.capitao ? 9 : 7, i));
-    atras.forEach((id, i) => poe(id, W / 2 + (i - .5) * vao, -H * .13, .86, 3, n + i));
+    atras.forEach((id, i) => poe(id, W / 2 + (i - .5) * vao, -H * .2, .9, 3, n + i));
     nomes.classList.toggle('solto', W < 700);
   }
 
