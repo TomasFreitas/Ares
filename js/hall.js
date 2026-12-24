@@ -81,7 +81,8 @@
   }
 
   palco.addEventListener('pointerleave', () => acende(null));
-  mostra(ANOS.at(-1));
+  // abre no último ano com resultados; a temporada nova fica a um clique
+  mostra(ANOS.findLast(a => a.feitos.length));
   new ResizeObserver(posiciona).observe(palco);
   reserva(frase, ANOS.map(a => a.frase));
 })();
