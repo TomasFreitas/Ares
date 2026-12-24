@@ -53,7 +53,7 @@
 
     // viagens antigas ficam finas; a da temporada é traçada na hora
     for (let i = 0; i < atual; i++) HISTORIA[i].rota.slice(1).forEach((id, k) => linha(lugar[HISTORIA[i].rota[k]].p, lugar[id].p, 1, '#0a0a0b59', 1.5));
-    const trechos = c.rota.length - 1, tr = calmo ? 1 : Math.max(0, Math.min(1, (agora - inicio - 700) / (700 * trechos)));
+    const trechos = c.rota.length - 1, tr = calmo ? 1 : Math.max(0, Math.min(1, (agora - inicio - 700) / (700 * Math.max(1, trechos))));
     for (let k = 0; k < trechos; k++) {
       const parte = Math.max(0, Math.min(1, tr * trechos - k)), a = lugar[c.rota[k]].p, b = lugar[c.rota[k + 1]].p;
       if (parte) { linha(a, b, parte, '#fff', 7, false); linha(a, b, parte, c.falta ? SANGUE : PRETO, 3.5, c.falta); }
@@ -74,7 +74,7 @@
     const livre = ([a, b]) => a > 6 && b > 6 && a + w < L - 6 && b + h < A - 6 && !usados.some(u => a < u[0] + u[2] && u[0] < a + w && b < u[1] + u[3] && u[1] < b + h);
     const saidas = [rota[k - 1], rota[k + 1]].filter(Boolean).map(v => { const [vx, vy] = naTela(lugar[v].p), d = Math.hypot(vx - x, vy - y) || 1; return [(vx - x) / d, (vy - y) / d]; });
     const lados = [[1, 0], [-1, 0], [0, -1], [0, 1], [.7, -.7], [-.7, -.7], [.7, .7], [-.7, .7]]
-      .map(([i, j]) => ({ nota: Math.max(...saidas.map(([u, v]) => u * i + v * j)), caixa: [x - w / 2 + i * (w / 2 + 15) * (j && i ? 1.2 : 1), y - h / 2 + j * (h / 2 + 15) * (j && i ? 1.2 : 1)] }))
+      .map(([i, j]) => ({ nota: Math.max(-1, ...saidas.map(([u, v]) => u * i + v * j)), caixa: [x - w / 2 + i * (w / 2 + 15) * (j && i ? 1.2 : 1), y - h / 2 + j * (h / 2 + 15) * (j && i ? 1.2 : 1)] }))
       .sort((m, n) => m.nota - n.nota).map(l => l.caixa);
     let [a, b] = lados.find(livre) || lados[0];
     a = Math.max(6, Math.min(L - w - 6, a)); b = Math.max(6, Math.min(A - h - 6, b));
