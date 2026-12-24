@@ -13,9 +13,9 @@ const PESSOAS = {
 
 // A formação de 2027, da esquerda para a direita, com o capitão no meio.
 const EQUIPE = [
-  { id: 'fernando', papel: 'Programador', texto: 'Na Ares desde 2022. É bicampeão paraibano da Olimpíada Brasileira de Robótica.' },
-  { id: 'tomas', papel: 'Capitão e engenheiro', texto: 'Capitão desde 2023. Em dezembro, venceu o sumô de 1,5 kg no CONNEPI 2026.' },
-  { id: 'alex', papel: 'Treinador', texto: 'Professor e mestre em Ciência da Computação. Treina a Ares desde 2019.' }
+  { id: 'fernando', papel: 'Programador', texto: 'Responsável pela programação dos robôs.' },
+  { id: 'tomas', papel: 'Engenheiro', texto: 'Atual capitão da equipe.' },
+  { id: 'alex', papel: 'Treinador', texto: 'Professor e pioneiro da robótica no sertão paraibano.' }
 ];
 
 // `equipe` é a fila da frente, da esquerda para a direita, e `atras` é a de trás. O `capitao` fica na frente de todos.

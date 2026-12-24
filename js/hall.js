@@ -45,7 +45,7 @@
       const li = $$('li', nomes).find(l => l.dataset.id === id);
       if (li) li.style.setProperty('--x', x + 'px'), li.style.setProperty('--w', (atras.length > 1 ? vao / 2 : vao) - 8 + 'px');
     };
-    atual.equipe.forEach((id, i) => poe(id, W / 2 + (i - (n - 1) / 2) * vao, 0, id === atual.capitao ? 1.05 : .97, id === atual.capitao ? 9 : 7, i));
+    atual.equipe.forEach((id, i) => poe(id, W / 2 + (i - (n - 1) / 2) * vao, 0, 1, id === atual.capitao ? 9 : 7, i));
     atras.forEach((id, i) => poe(id, W / 2 + (i - .5) * vao, -H * .2, .9, 3, n + i));
     nomes.classList.toggle('solto', W < 700);
   }
