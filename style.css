@@ -31,33 +31,38 @@ h1{position:absolute;left:0;right:0;top:4%;text-align:center;font-size:min(50vw,
 .missao{right:var(--margem);max-width:17ch;text-align:right;text-decoration:underline;text-decoration-color:var(--sangue);text-decoration-thickness:3px;text-underline-offset:6px;transition:color .2s}
 .missao:hover{color:#ff4a55}
 
-/* Nossa equipe: o capitão dentro do lambda vermelho, um de cada lado */
-/* --t é a altura das fotos e --p a largura do lambda: em tela baixa tudo encolhe junto */
-#equipe{--t:max(460px,calc(100svh - 236px));--p:min(36.4vw,calc(var(--t)*.89));--s:calc((100vw - var(--p))/2);position:relative;display:flex;flex-direction:column;min-height:calc(100svh - 56px);background:#fff;color:#0a0a0b;overflow:hidden}
-.chama{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;align-items:start;padding:32px var(--margem) 0;pointer-events:none}
-.chama h2{font-size:clamp(48px,4.9vw,96px)}
-.chama p{max-width:17ch;padding-top:4px;font-size:clamp(18px,1.6vw,26px);font-weight:600;line-height:1.3}
-.trio{position:relative;flex:1;min-height:var(--t)}
-.trio>div{position:absolute;overflow:hidden;inset:0}
-.trio img{position:absolute;left:50%;max-width:none;height:auto;translate:-50% 0;transform-origin:50% 40%;transition:transform .5s var(--sai)}
-.trio .lado{width:calc(var(--s) + 1.8vw);right:auto}
-.trio .lambda~.lado{left:auto;right:0}
-.lado img{top:clamp(92px,7.8vw,150px);width:min(102%,calc((var(--t) - clamp(92px,7.8vw,150px))*1.02))}
-.trio .lambda{z-index:1;left:calc(50% - var(--p)/2);right:calc(50% - var(--p)/2);background:var(--sangue);clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);transition:clip-path .8s var(--sai)}
-.lambda img{top:clamp(10px,1.6vw,30px);width:103%}
-.trio .perto img{transform:scale(1.03)}
-.espera .lambda{clip-path:polygon(9% 100%,91% 100%,100% 100%,0 100%)!important}
-.espera img{transform:translateY(12%)!important}
-.titulares{position:relative;z-index:2;display:grid;grid-template-columns:1fr var(--p) 1fr;margin-top:-1px;background:#0a0a0b;color:#fff}
-.titulares li{padding:22px var(--margem) 28px}
-.titulares li:nth-child(2){padding-inline:clamp(20px,2.4vw,44px);background:var(--sangue)}
-.titulares h3{font-size:clamp(30px,2.8vw,56px);line-height:.95;white-space:nowrap}
-.titulares b{display:block;margin-top:6px;font-size:18px}
-.titulares p{max-width:44ch;margin-top:6px;font-size:16px;line-height:1.45;text-wrap:pretty}
+/* Respiro: entre uma seção e outra há sempre a mesma faixa branca */
+main{--folga:clamp(96px,17vh,190px);background:#fff}
+#titulos,#hall{margin-bottom:var(--folga)}
+
+/* Nossa equipe: os três numa tela só, separados por cortes na diagonal */
+@property --a{syntax:'<percentage>';inherits:true;initial-value:31%}
+@property --b{syntax:'<percentage>';inherits:true;initial-value:69%}
+#equipe{padding:var(--folga) 0;color:#0a0a0b;scroll-margin-top:calc(44px - var(--folga))}
+.chama{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;padding:0 var(--margem) 26px}
+.chama h2{font-size:clamp(56px,6vw,112px)}
+.chama p{max-width:26ch;font-size:clamp(18px,1.6vw,26px);font-weight:600;line-height:1.3}
+.trio{--a:31%;--b:69%;--k:3.4%;position:relative;height:max(400px,calc(100svh - 404px));overflow:hidden;background:var(--aco);transition:--a .7s var(--sai),--b .7s var(--sai)}
+.trio.t0{--a:36%;--b:71%}.trio.t1{--a:28%;--b:72%}.trio.t2{--a:29%;--b:64%}
+.trio.espera{--a:112%;--b:124%}
+.faixa{position:absolute;inset:0;--meio:calc(var(--a)/2);--cabe:26vw;--desvio:1.4%}
+.faixa:nth-child(2){--meio:calc((var(--a) + var(--b))/2);--cabe:31vw;--desvio:2.7%;background:var(--sangue);clip-path:polygon(calc(var(--a) + var(--k)) 0,calc(var(--b) + var(--k)) 0,calc(var(--b) - var(--k)) 100%,calc(var(--a) - var(--k)) 100%)}
+.faixa:nth-child(3){--meio:calc((var(--b) + 100%)/2);--cabe:22.5vw;background:#aab0ba;clip-path:polygon(calc(var(--b) + var(--k)) 0,100% 0,100% 100%,calc(var(--b) - var(--k)) 100%)}
+.faixa b{position:absolute;left:calc(var(--meio) + var(--desvio));top:clamp(18px,3vh,36px);transform:translateX(-50%);font-weight:900;font-stretch:62%;line-height:.74;white-space:nowrap;text-transform:uppercase;color:var(--sangue)}
+.faixa:nth-child(2) b{top:clamp(40px,6vh,68px);color:#fff}
+.faixa:nth-child(3) b{color:#0a0a0b}
+.faixa img{position:absolute;left:var(--meio);bottom:0;height:80%;width:auto;max-width:none;transform:translateX(-50%);transform-origin:50% 100%;transition:scale .5s var(--sai)}
+.faixa:nth-child(2) img{height:92%}
+.faixa.perto img{scale:1.04}
+.titulares{display:grid;grid-template-columns:29% 40% 31%;padding-top:24px}
+.titulares li{padding:0 clamp(16px,2vw,36px) 0 var(--margem)}
+.titulares h3{font-size:clamp(28px,2.5vw,46px);line-height:1}
+.titulares b{display:block;margin-top:4px;font-size:17px;color:var(--sangue)}
+.titulares p{max-width:42ch;margin-top:4px;font-size:16px;line-height:1.45;text-wrap:pretty}
 
 /* História: o mapa fica parado e os capítulos passam ao lado */
 #historia{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);background:var(--aco);color:#0a0a0b}
-.abre{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:end;padding:64px var(--margem) 40px;border-bottom:2px solid #0a0a0b}
+.abre{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:end;padding:var(--folga) var(--margem) 44px;border-bottom:2px solid #0a0a0b}
 .abre h2{font-size:clamp(60px,9vw,144px);line-height:1}
 .abre p{max-width:34ch;padding-left:clamp(24px,3vw,48px);font-size:clamp(20px,1.9vw,28px);font-weight:600;line-height:1.3;text-wrap:pretty}
 .mapa{grid-column:2;grid-row:2;position:sticky;top:56px;height:calc(100svh - 56px);border-left:2px solid #0a0a0b}
@@ -83,11 +88,10 @@ h1{position:absolute;left:0;right:0;top:4%;text-align:center;font-size:min(50vw,
 .pausa{position:absolute;left:0;right:0;bottom:12%;text-align:center;font-size:min(15.5vw,34svh);color:var(--preto);opacity:0;transform:translateY(40px);transition:opacity .2s,transform .5s var(--sai)}
 .parado .pausa{opacity:1;transform:none;transition-delay:.2s}
 .pessoas{position:absolute;inset:0}
-.pessoa{position:absolute;bottom:-9%;left:0;transform-origin:50% 100%;opacity:0;visibility:hidden;transform:translate(calc(var(--x) - 50%),calc(var(--y) + 60px)) scale(var(--e));transition:transform .7s var(--sai),opacity .35s,filter .3s,visibility 0s .35s}
+.pessoa{position:absolute;bottom:-1%;left:0;transform-origin:50% 100%;opacity:0;visibility:hidden;transform:translate(calc(var(--x) - 50%),calc(var(--y) + 60px)) scale(var(--e));transition:transform .7s var(--sai),opacity .35s,filter .3s,visibility 0s .35s}
 .pessoa.presente{opacity:1;visibility:visible;transform:translate(calc(var(--x) - 50%),var(--y)) scale(var(--e));transition:transform .7s var(--sai) var(--atraso),opacity .4s var(--atraso),filter .3s}
 .pessoa.direto{transition:none}
 .pessoa img,.pessoa svg{display:block;width:100%;height:100%;pointer-events:none}
-.pessoa img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
 .pessoa svg{fill:#1c0306}
 .pessoa:nth-child(even) svg{fill:#2b0509}
 #hall .tras svg{fill:#45080f}
@@ -129,7 +133,7 @@ h1{position:absolute;left:0;right:0;top:4%;text-align:center;font-size:min(50vw,
 .lista span{color:#a9aeb8;font-size:15px}
 
 /* Imprensa: capa de jornal */
-#imprensa{padding:64px var(--margem) 72px;background:#fff;color:#0a0a0b}
+#imprensa{padding:0 var(--margem) var(--folga);background:#fff;color:#0a0a0b}
 #imprensa h2{margin-bottom:32px}
 .capa{display:grid;grid-template-columns:1.55fr 1fr;margin-bottom:28px}
 .capa a{display:flex;flex-direction:column;padding:clamp(24px,2.6vw,44px);transition:background .2s,color .2s}
@@ -171,9 +175,6 @@ h1{position:absolute;left:0;right:0;top:4%;text-align:center;font-size:min(50vw,
   h1{top:3%;font-size:47vw}
   .lema,.missao{bottom:22px;font-size:16px}
   nav span{display:none}
-  .chama{display:block;padding:36px var(--margem) 24px}
-  .chama p{margin-top:12px}
-  #equipe{min-height:0}
   #historia,.abre{display:block}
   .abre{padding:40px var(--margem) 28px}
   .abre p{margin-top:16px;padding:0}
