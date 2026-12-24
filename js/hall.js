@@ -50,6 +50,11 @@
     nomes.classList.toggle('solto', W < 700);
   }
 
+  function destaca(ul, a) {
+    const n = TITULOS.filter(t => t[0] === a.ano).length;
+    ul.replaceChildren(...[n && `${n} ${n > 1 ? 'títulos' : 'título'} no ano`, ...a.feitos].filter(Boolean).map(f => cria('li', { textContent: f })));
+  }
+
   function mostra(a) {
     if (a === atual) return;
     atual = a;
@@ -77,13 +82,13 @@
     }
     acende(null);
     revela(frase, a.frase);
-    const n = TITULOS.filter(t => t[0] === a.ano).length;
-    lista.replaceChildren(...[n && `${n} ${n > 1 ? 'títulos' : 'título'} no ano`, ...a.feitos].filter(Boolean).map(f => cria('li', { textContent: f })));
+    destaca(lista, a);
   }
 
   palco.addEventListener('pointerleave', () => acende(null));
-  // abre no último ano com resultados; a temporada nova fica a um clique
-  mostra(ANOS.findLast(a => a.feitos.length));
+  // abre na temporada atual
+  mostra(ANOS.at(-1));
   new ResizeObserver(posiciona).observe(palco);
   reserva(frase, ANOS.map(a => a.frase));
+  reserva(lista, ANOS, destaca);
 })();
