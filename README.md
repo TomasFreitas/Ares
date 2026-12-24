@@ -5,6 +5,8 @@ Site do Team Ares, equipe de robótica do Sertão da Paraíba, 25 vezes campeã 
 ## O que tem
 
 - **Início:** o capacete da logo em 3D, oco e esculpido. Vira com o cursor; arrastando, dá a volta inteira e volta com mola.
+- **Nossa equipe:** quem é a Ares hoje, com o papel de cada pessoa.
+- **História:** sete capítulos, de 2019 ao mundial. O mapa se afasta e traça as viagens de cada temporada.
 - **Hall da Fama:** a formação de cada ano, de 2019 até hoje, com a frase e os destaques da temporada.
 - **Títulos:** o total e um placar por prova, que abre para mostrar cada conquista.
 - **Na imprensa:** a matéria mais recente em destaque, uma fala da equipe e as demais matérias, com link para a fonte.
@@ -27,6 +29,8 @@ Todo o conteúdo fica em [`js/dados.js`](js/dados.js):
 | Para mudar | Edite |
 | --- | --- |
 | Integrantes e fotos | `PESSOAS` |
+| Equipe atual | `EQUIPE` |
+| Capítulos da história e lugares do mapa | `HISTORIA` e `LUGARES` |
 | Equipe, frase e destaques de cada ano | `ANOS` |
 | Títulos | `TITULOS` |
 | Matérias | `IMPRENSA` |
@@ -36,6 +40,8 @@ O total do placar acompanha a lista de títulos. O número também aparece no te
 Fotos novas entram em `assets/equipe`, em WebP com fundo transparente, 668 x 1058 px. Sem foto, o site desenha uma silhueta.
 
 O capacete é modelado por `python ferramentas/capacete.py`, com as formas medidas na logo (numpy, pillow, scipy e scikit-image).
+
+O mapa da História sai de `python ferramentas/mapa.py`, com os contornos do Natural Earth e do IBGE.
 
 ## Fluxo de trabalho
 
