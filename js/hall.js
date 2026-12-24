@@ -31,22 +31,23 @@
     nomes.classList.toggle('foco', !!id);
   }
 
+  const todos = a => [...a.equipe, ...(a.atras || [])];
+  const papel = (id, a) => id !== a.capitao ? PESSOAS[id].papel : PESSOAS[id].papel === 'Integrante' ? 'Capitão' : 'Capitão e ' + PESSOAS[id].papel.toLowerCase();
+
+  // fila da frente lado a lado, com o capitão por cima; quem está atrás aparece nos vãos
   function posiciona() {
-    const n = atual.equipe.length, W = palco.clientWidth, H = palco.clientHeight, estreito = W < 700;
-    // no celular a equipe vira foto de duas fileiras, com o treinador atrás
-    const duas = estreito && n > 2, tras = duas ? Math.floor(n / 2) : 0;
-    const ordem = duas ? ['alex', ...atual.equipe.filter(id => id !== 'alex')] : atual.equipe;
-    ordem.forEach((id, i) => {
-      const fila = duas ? (i < tras ? 0 : 1) : 1, naFila = duas ? (fila ? n - tras : tras) : n, pos = duas && fila ? i - tras : i;
-      const alto = H * (duas ? (fila ? .74 : .72) : n > 4 ? .8 : n > 3 ? .9 : 1), larg = alto * 668 / 1058;
-      const vao = naFila > 1 ? Math.min(larg * .84, (W - larg) / (naFila - 1)) : 0;
-      const meio = Math.abs(pos - (naFila - 1) / 2);
-      const el = todas[id], x = W / 2 + (pos - (naFila - 1) / 2) * vao;
-      el.style.cssText = `--x:${x}px;--y:${duas && !fila ? -H * .27 : 0}px;--e:${(1 - meio * .035).toFixed(3)};height:${alto}px;width:${larg}px;z-index:${fila * 10 + 9 - Math.round(meio * 2)};--atraso:${i * 60}ms`;
-      const li = nomes.children[atual.equipe.indexOf(id)];
-      if (li) li.style.setProperty('--x', x + 'px'), li.style.setProperty('--w', vao - 8 + 'px');
-    });
-    nomes.classList.toggle('solto', estreito);
+    const W = palco.clientWidth, H = palco.clientHeight, n = atual.equipe.length, atras = atual.atras || [];
+    const alto = H * (atras.length ? .9 : 1), larg = alto * 668 / 1058;
+    const vao = n > 1 ? Math.min(larg * (atras.length ? .9 : .84), (W - larg) / (n - 1)) : 0;
+    const poe = (id, x, y, e, z, i) => {
+      todas[id].style.cssText = `--x:${x}px;--y:${y}px;--e:${e};height:${alto}px;width:${larg}px;z-index:${z};--atraso:${i * 60}ms`;
+      todas[id].classList.toggle('tras', z < 5);
+      const li = $$('li', nomes).find(l => l.dataset.id === id);
+      if (li) li.style.setProperty('--x', x + 'px'), li.style.setProperty('--w', (atras.length > 1 ? vao / 2 : vao) - 8 + 'px');
+    };
+    atual.equipe.forEach((id, i) => poe(id, W / 2 + (i - (n - 1) / 2) * vao, 0, id === atual.capitao ? 1.05 : .97, id === atual.capitao ? 9 : 7, i));
+    atras.forEach((id, i) => poe(id, W / 2 + (i - .5) * vao, -H * .13, .86, 3, n + i));
+    nomes.classList.toggle('solto', W < 700);
   }
 
   function mostra(a) {
@@ -57,22 +58,22 @@
     pausa.textContent = a.pausa || '';
     palco.classList.toggle('parado', !!a.pausa);
     if (!calmo) fundo.animate([{ transform: 'translateY(35%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 600, easing: 'cubic-bezier(.2,.8,.2,1)' });
-    nomes.replaceChildren(...a.equipe.map(id => {
-      const p = PESSOAS[id], li = cria('li', {}, cria('strong', { textContent: p.nome }), cria('span', { textContent: p.papel }));
+    nomes.replaceChildren(...todos(a).map(id => {
+      const p = PESSOAS[id], li = cria('li', {}, cria('strong', { textContent: p.nome }), cria('span', { textContent: papel(id, a) }));
       li.dataset.id = id;
       li.addEventListener('pointerenter', () => acende(id));
       li.addEventListener('pointerleave', () => acende(null));
       return li;
     }));
     // quem entra agora nasce já no lugar certo; quem fica desliza
-    const novos = a.equipe.filter(id => !todas[id].classList.contains('presente'));
+    const novos = todos(a).filter(id => !todas[id].classList.contains('presente'));
     novos.forEach(id => todas[id].classList.add('direto'));
     posiciona();
     void pessoas.offsetWidth;
     novos.forEach(id => todas[id].classList.remove('direto'));
     for (const id in todas) {
-      todas[id].classList.toggle('presente', a.equipe.includes(id));
-      todas[id].setAttribute('aria-hidden', !a.equipe.includes(id));
+      todas[id].classList.toggle('presente', todos(a).includes(id));
+      todas[id].setAttribute('aria-hidden', !todos(a).includes(id));
     }
     acende(null);
     revela(frase, a.frase);

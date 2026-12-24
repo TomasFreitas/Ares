@@ -31,23 +31,29 @@ h1{position:absolute;left:0;right:0;top:4%;text-align:center;font-size:min(50vw,
 .missao{right:var(--margem);max-width:17ch;text-align:right;text-decoration:underline;text-decoration-color:var(--sangue);text-decoration-thickness:3px;text-underline-offset:6px;transition:color .2s}
 .missao:hover{color:#ff4a55}
 
-/* Nossa equipe: um pôster com os três e o nome de quem está em destaque */
-#equipe{display:flex;flex-direction:column;min-height:calc(100svh - 56px);background:#0a0a0b;color:#fff}
-.chama{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;padding:32px var(--margem) 0}
-.chama h2{font-size:clamp(56px,6vw,96px)}
-.chama p{max-width:26ch;font-size:clamp(18px,1.6vw,24px);font-weight:600;line-height:1.3}
-.poster{position:relative;height:max(440px,calc(100svh - 352px));margin-top:-20px;container-type:size;overflow:hidden;cursor:pointer}
-.poster img{--l:min(62cqw,(100cqh - 13cqw)*1.34);position:absolute;left:calc((var(--i) + .5)*100%/3 - var(--l)/2);top:calc(100cqh - 13cqw - .73*var(--l));width:var(--l);max-width:none;height:auto;transform-origin:50% 5%;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);filter:grayscale(1) brightness(.55);transition:transform .5s var(--sai),filter .35s}
-.poster img.frente{z-index:1;filter:none;transform:scale(1.07)}
-.poster::after{content:'';position:absolute;z-index:1;inset:auto 0 0;height:16%;background:linear-gradient(transparent,#0a0a0b);pointer-events:none}
-.nomao{position:absolute;z-index:2;left:var(--margem);bottom:.04em;font-weight:900;line-height:.72;white-space:nowrap;text-transform:uppercase;color:var(--sangue);pointer-events:none}
-.titulares{display:grid;grid-template-columns:repeat(3,1fr);gap:0 clamp(20px,2.6vw,44px);margin-top:auto;padding:22px var(--margem) 30px}
-.titulares li{padding-top:14px;border-top:4px solid #33353b;color:#a9adb6;cursor:pointer;transition:color .3s,border-color .3s}
-.titulares li.frente{border-color:var(--sangue);color:#fff}
-.titulares h3{font-size:clamp(28px,2.5vw,40px)}
-.titulares button{padding:0;border:0;background:none;color:inherit;font:inherit;text-transform:inherit;text-align:left;cursor:pointer}
-.titulares b{display:block;margin-top:4px;font-size:17px}
-.titulares p{max-width:46ch;margin-top:6px;font-size:16px;line-height:1.45;text-wrap:pretty}
+/* Nossa equipe: o capitão dentro do lambda vermelho, um de cada lado */
+/* --t é a altura das fotos e --p a largura do lambda: em tela baixa tudo encolhe junto */
+#equipe{--t:max(460px,calc(100svh - 236px));--p:min(36.4vw,calc(var(--t)*.89));--s:calc((100vw - var(--p))/2);position:relative;display:flex;flex-direction:column;min-height:calc(100svh - 56px);background:#fff;color:#0a0a0b;overflow:hidden}
+.chama{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;align-items:start;padding:32px var(--margem) 0;pointer-events:none}
+.chama h2{font-size:clamp(48px,4.9vw,96px)}
+.chama p{max-width:17ch;padding-top:4px;font-size:clamp(18px,1.6vw,26px);font-weight:600;line-height:1.3}
+.trio{position:relative;flex:1;min-height:var(--t)}
+.trio>div{position:absolute;overflow:hidden;inset:0}
+.trio img{position:absolute;left:50%;max-width:none;height:auto;translate:-50% 0;transform-origin:50% 40%;transition:transform .5s var(--sai)}
+.trio .lado{width:calc(var(--s) + 1.8vw);right:auto}
+.trio .lambda~.lado{left:auto;right:0}
+.lado img{top:clamp(92px,7.8vw,150px);width:min(102%,calc((var(--t) - clamp(92px,7.8vw,150px))*1.02))}
+.trio .lambda{z-index:1;left:calc(50% - var(--p)/2);right:calc(50% - var(--p)/2);background:var(--sangue);clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);transition:clip-path .8s var(--sai)}
+.lambda img{top:clamp(10px,1.6vw,30px);width:103%}
+.trio .perto img{transform:scale(1.03)}
+.espera .lambda{clip-path:polygon(9% 100%,91% 100%,100% 100%,0 100%)!important}
+.espera img{transform:translateY(12%)!important}
+.titulares{position:relative;z-index:2;display:grid;grid-template-columns:1fr var(--p) 1fr;margin-top:-1px;background:#0a0a0b;color:#fff}
+.titulares li{padding:22px var(--margem) 28px}
+.titulares li:nth-child(2){padding-inline:clamp(20px,2.4vw,44px);background:var(--sangue)}
+.titulares h3{font-size:clamp(30px,2.8vw,56px);line-height:.95;white-space:nowrap}
+.titulares b{display:block;margin-top:6px;font-size:18px}
+.titulares p{max-width:44ch;margin-top:6px;font-size:16px;line-height:1.45;text-wrap:pretty}
 
 /* História: o mapa fica parado e os capítulos passam ao lado */
 #historia{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);background:var(--aco);color:#0a0a0b}
@@ -84,6 +90,7 @@ h1{position:absolute;left:0;right:0;top:4%;text-align:center;font-size:min(50vw,
 .pessoa img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
 .pessoa svg{fill:#1c0306}
 .pessoa:nth-child(even) svg{fill:#2b0509}
+#hall .tras svg{fill:#45080f}
 .foco .pessoa.presente{filter:brightness(.45);transition-delay:0s}
 .foco .pessoa.presente.aceso{filter:none;transform:translate(calc(var(--x) - 50%),var(--y)) scale(calc(var(--e)*1.04))}
 .nomes{grid-column:1/-1;position:relative;height:84px;background:var(--preto);text-align:center;line-height:1.3}
@@ -167,7 +174,6 @@ h1{position:absolute;left:0;right:0;top:4%;text-align:center;font-size:min(50vw,
   .chama{display:block;padding:36px var(--margem) 24px}
   .chama p{margin-top:12px}
   #equipe{min-height:0}
-  .poster{height:62vw;margin-top:0}
   #historia,.abre{display:block}
   .abre{padding:40px var(--margem) 28px}
   .abre p{margin-top:16px;padding:0}
@@ -196,8 +202,5 @@ h1{position:absolute;left:0;right:0;top:4%;text-align:center;font-size:min(50vw,
   .chegada{grid-template-columns:1fr}
   #contato{min-height:80svh}
   .apoio ul{width:100%;flex-direction:column}
-}
-@media (max-width:600px){
-  .titulares{grid-template-columns:1fr;gap:20px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}.prova button::before{transform:scaleX(var(--parte))}}

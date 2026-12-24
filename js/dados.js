@@ -2,47 +2,46 @@
 
 // Sem foto? Deixe `foto` de fora: o site desenha uma silhueta no lugar.
 const PESSOAS = {
-  alex: { nome: 'Alexsandro Trindade', papel: 'Treinador', foto: 'assets/equipe/alex.webp?v=2' },
-  tomas: { nome: 'Tomás Freitas', papel: 'Capitão e engenheiro', foto: 'assets/equipe/tomas.webp?v=2' },
-  fernando: { nome: 'Fernando Otto', papel: 'Programador', foto: 'assets/equipe/fernando.webp?v=2' },
-  jeffersson: { nome: 'Jeffersson Kauan', papel: 'Programador', foto: 'assets/equipe/jeffersson.webp?v=2' },
+  alex: { nome: 'Alexsandro Trindade', papel: 'Treinador', foto: 'assets/equipe/alex.webp?v=3' },
+  tomas: { nome: 'Tomás Freitas', papel: 'Engenheiro', foto: 'assets/equipe/tomas.webp?v=3' },
+  fernando: { nome: 'Fernando Otto', papel: 'Programador', foto: 'assets/equipe/fernando.webp?v=3' },
+  jeffersson: { nome: 'Jeffersson Kauan', papel: 'Programador', foto: 'assets/equipe/jeffersson.webp?v=3' },
   raisla: { nome: 'Raisla Fernandes', papel: 'Integrante' },
   alan: { nome: 'Alan Brito', papel: 'Integrante' },
-  iancarlos: { nome: 'Ian Carlos', papel: 'Integrante' },
   ian: { nome: 'Ian Andrade', papel: 'Integrante' }
 };
 
-// A formação de 2027, da esquerda para a direita.
+// A formação de 2027, da esquerda para a direita, com o capitão no meio.
 const EQUIPE = [
-  { id: 'tomas', texto: 'Estuda Análise e Desenvolvimento de Sistemas em Cajazeiras. Em dezembro, venceu o sumô de 1,5 kg no CONNEPI 2026.' },
-  { id: 'alex', texto: 'Professor e mestre em Ciência da Computação. Treina a Ares desde a primeira formação, em 2019.' },
-  { id: 'fernando', texto: 'Na Ares desde 2022, já foi capitão. É bicampeão paraibano da Olimpíada Brasileira de Robótica.' }
+  { id: 'fernando', papel: 'Programador', texto: 'Na Ares desde 2022. É bicampeão paraibano da Olimpíada Brasileira de Robótica.' },
+  { id: 'tomas', papel: 'Capitão e engenheiro', texto: 'Capitão desde 2023. Em dezembro, venceu o sumô de 1,5 kg no CONNEPI 2026.' },
+  { id: 'alex', papel: 'Treinador', texto: 'Professor e mestre em Ciência da Computação. Treina a Ares desde 2019.' }
 ];
 
-// `equipe` segue a ordem em que as pessoas aparecem, da esquerda para a direita.
+// `equipe` é a fila da frente, da esquerda para a direita, e `atras` é a de trás. O `capitao` fica na frente de todos.
 // Ano sem equipe leva `pausa`: a palavra ocupa o lugar das pessoas.
 const ANOS = [
-  { ano: 2019, equipe: ['alex', 'ian'],
-    frase: 'Ian abre o caminho. A Ares estreia na Olimpíada Brasileira de Robótica e já sobe ao pódio.',
+  { ano: 2019, capitao: 'ian', equipe: ['ian', 'alex'],
+    frase: 'Ian é o primeiro capitão. A Ares estreia na Olimpíada Brasileira de Robótica e já sobe ao pódio.',
     feitos: ['3º lugar na etapa regional da OBR', 'Melhor Escola Pública na final estadual da OBR'] },
   { ano: 2020, equipe: [], pausa: 'Pandemia', frase: 'O ano em que tudo parou.', feitos: [] },
   { ano: 2021, equipe: [], pausa: 'Pandemia', frase: 'Mais um ano de espera. A volta vem em 2022, com uma formação nova.', feitos: [] },
-  { ano: 2022, equipe: ['alan', 'fernando', 'alex', 'tomas', 'iancarlos'],
+  { ano: 2022, capitao: 'ian', equipe: ['fernando', 'ian', 'tomas'], atras: ['alan', 'alex'],
     frase: 'Três estudantes do interior do Rio Grande do Norte cruzam a divisa para estudar no IFPB de Catolé do Rocha. Nasce a formação que começa a vencer.',
     feitos: ['3º lugar na etapa estadual da OBR', '2º lugar na Viagem ao Centro da Terra, International Tournament of Robots', 'Vice-campeã na Viagem ao Centro da Terra, Torneio Juvenil de Robótica'] },
-  { ano: 2023, equipe: ['alan', 'fernando', 'alex', 'tomas', 'raisla'],
+  { ano: 2023, capitao: 'tomas', equipe: ['fernando', 'tomas', 'alex'], atras: ['alan', 'raisla'],
     frase: 'Da 10ª posição na primeira rodada ao título estadual da OBR. O primeiro ano de campeã.',
     feitos: ['8º lugar do Brasil na OBR, em Salvador', 'Prêmio de Melhor Estratégia de Resgate na OBR nacional', 'Finalista da Mostra Nacional de Robótica, com bolsa CNPq Júnior'] },
-  { ano: 2024, equipe: ['alan', 'fernando', 'alex', 'tomas', 'raisla'],
+  { ano: 2024, capitao: 'tomas', equipe: ['fernando', 'tomas', 'alex'], atras: ['alan', 'raisla'],
     frase: 'Bicampeã estadual da OBR e quarta melhor equipe do Brasil.',
     feitos: ['4º lugar do Brasil na OBR, em Goiânia', 'Prêmio de Divulgação Científica na OBR nacional', 'Convocada para a Super Regional das Américas e para a RoboCup 2025'] },
-  { ano: 2025, equipe: ['fernando', 'tomas', 'alex', 'jeffersson'],
+  { ano: 2025, capitao: 'tomas', equipe: ['fernando', 'tomas', 'alex'], atras: ['jeffersson'],
     frase: 'A equipe chega a Cajazeiras e garante, em São Paulo, a vaga para o torneio internacional no Chile.',
     feitos: ['Vice-campeã nacional no Sumô 1,5 kg, Torneio Juvenil de Robótica'] },
-  { ano: 2026, equipe: ['tomas', 'alex', 'fernando'],
+  { ano: 2026, capitao: 'tomas', equipe: ['fernando', 'tomas', 'alex'], atras: ['jeffersson'],
     frase: 'O maior ano da história: três títulos no Chile, ouro no Maranhão e no Ceará, e a vaga para o mundial na Grécia.',
     feitos: ['2º lugar no Cabo de Guerra, International Tournament of Robots, em Santiago', 'Classificada para representar o Brasil no mundial, na Grécia'] },
-  { ano: 2027, equipe: ['tomas', 'alex', 'fernando'],
+  { ano: 2027, capitao: 'tomas', equipe: ['fernando', 'tomas', 'alex'],
     frase: 'Temporada nova, com a vaga no mundial da Grécia já garantida.', feitos: [] }
 ];
 
@@ -56,7 +55,7 @@ const LUGARES = {
 };
 const HISTORIA = [
   { ano: '2019', titulo: 'Um estudante e um professor', quadro: [-39, -8.5, -34.6, -5.7], destaque: [], rota: ['catole', 'joaopessoa'],
-    texto: 'No IFPB de Catolé do Rocha, Ian Andrade, do 1º ano, começa a Ares ao lado do professor Alexsandro Trindade, que prepara equipes no campus desde 2017. Na estreia, em João Pessoa, vêm o 3º lugar na regional da Olimpíada Brasileira de Robótica e o prêmio de Melhor Escola Pública na final estadual.' },
+    texto: 'No IFPB de Catolé do Rocha, Ian Andrade, do 1º ano, é o primeiro capitão da Ares, ao lado do professor Alexsandro Trindade, que prepara equipes no campus desde 2017. Na estreia, em João Pessoa, vêm o 3º lugar na regional da Olimpíada Brasileira de Robótica e o prêmio de Melhor Escola Pública na final estadual.' },
   { ano: '2022', titulo: 'O recomeço cruza a divisa', quadro: [-39.4, -8.6, -34.4, -4.5], destaque: ['24'], rota: ['rn', 'catole'],
     texto: 'Depois de dois anos de pandemia, a Ares recomeça. Três estudantes do interior do Rio Grande do Norte cruzam a divisa para estudar em Catolé do Rocha. As primeiras provas são online. Na mesma temporada vêm o pódio estadual da OBR e o 2º lugar em uma prova do International Tournament of Robots.' },
   { ano: '2023', titulo: 'Do 10º lugar ao título', quadro: [-47, -18.6, -33.5, -2], destaque: ['29'], rota: ['catole', 'joaopessoa', 'salvador'],
