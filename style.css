@@ -136,8 +136,8 @@ main{--folga:clamp(96px,17vh,190px);background:#fff}
 .solo .nomes li{position:static;width:auto;transform:none}
 .solo .nomes strong{font-size:19px}
 .nomes.foco li:not(.aceso){opacity:.35}
-.anos{grid-column:1/-1;display:grid;grid-template-columns:repeat(9,1fr);background:var(--preto);border-top:1px solid #2b2c30}
-.anos button{padding:16px 4px 13px;font-size:clamp(26px,3.2vw,46px);font-weight:900;color:#7d818b;transition:background .2s,color .2s}
+.anos{grid-column:1/-1;display:grid;grid-template-columns:repeat(9,1fr) 1.3fr;background:var(--preto);border-top:1px solid #2b2c30}
+.anos button{padding:16px 4px 13px;text-transform:uppercase;font-size:clamp(26px,3.2vw,46px);font-weight:900;color:#7d818b;transition:background .2s,color .2s}
 .anos button:hover{color:#fff}
 .anos .parte,.elenco .parte{color:#fff}
 .anos [aria-pressed="true"],.elenco [aria-pressed="true"]{background:#fff;color:#000!important}
