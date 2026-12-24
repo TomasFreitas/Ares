@@ -53,7 +53,9 @@
 
   function destaca(ul, a) {
     const n = TITULOS.filter(t => t[0] === a.ano).length;
-    ul.replaceChildren(...[n && `${n} ${n > 1 ? 'títulos' : 'título'} no ano`, ...a.feitos].filter(Boolean).map(f => cria('li', { textContent: f })));
+    ul.replaceChildren(...a.feitos.map(f => cria('li', { textContent: f })));
+    // primeiro os títulos, com quais foram; depois as outras colocações
+    if (n) ul.prepend(cria('li', {}, cria('strong', { textContent: `${n} ${n > 1 ? 'títulos' : 'título'}` }), a.campea));
   }
 
   function mostra(a) {
