@@ -83,9 +83,9 @@
         g.fillStyle = '#5a1016';
         for (const l of [-1, 1]) g.fillRect(W / 2 + l * R * .2 - U * 3, H / 2 - R * .16, U * 6, R * .32);
         robo(this.b.x, this.b.y, this.b.a, 'rival'); robo(this.a.x, this.a.y, this.a.a, 'ares');
-        g.font = `800 ${U * 30}px Archivo, sans-serif`; g.textBaseline = 'top';
-        g.fillStyle = '#ff3b46'; g.textAlign = 'left'; g.fillText(this.placar[0], U * 14, U * 10);
-        g.fillStyle = '#a5adbd'; g.textAlign = 'right'; g.fillText(this.placar[1], W - U * 14, U * 10);
+        g.font = `900 ${U * 52}px Archivo, sans-serif`; g.textBaseline = 'top';
+        g.fillStyle = '#c8101e'; g.textAlign = 'left'; g.fillText(this.placar[0], U * 14, U * 10);
+        g.fillStyle = '#4d525c'; g.textAlign = 'right'; g.fillText(this.placar[1], W - U * 14, U * 10);
       }
     },
     resgate: {
@@ -131,7 +131,7 @@
       },
       desenha(t) {
         const rota = this.novo || this.rota, f = rota.at(-1);
-        g.fillStyle = '#e9eaee'; g.beginPath(); g.roundRect(0, 0, W, H, U * 14); g.fill();
+        g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(0, 0, W, H, U * 14); g.fill();
         g.strokeStyle = '#0a0a0c'; g.lineWidth = U * 9; g.lineJoin = g.lineCap = 'round';
         g.beginPath(); rota.forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](p.x, p.y)); g.stroke();
         if (!this.salvou) {

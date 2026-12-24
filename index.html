@@ -11,103 +11,76 @@
 <meta property="og:description" content="25 vezes campeã e classificada para o mundial na Grécia.">
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<a class="skip" href="#hall">Ir para o conteúdo</a>
 <header class="topo">
-  <a class="marca" href="#inicio"><img src="assets/logo.webp" alt="" width="36" height="37">Team Ares</a>
+  <a class="marca" href="#inicio"><img src="assets/logo.webp" alt="" width="30" height="31">Team Ares</a>
   <nav aria-label="Seções">
     <a href="#hall">Hall da Fama</a><a href="#titulos">Títulos</a><a href="#arena">Arena</a><a href="#imprensa">Imprensa</a><a href="#contato">Contato</a>
   </nav>
-  <a class="botao claro" href="#contato">Apoiar</a>
 </header>
 
-<main id="conteudo">
+<main>
   <section class="hero" id="inicio">
-    <canvas id="capacete" role="img" aria-label="Capacete espartano da Ares formado por milhares de pontos"></canvas>
+    <h1>Ares</h1>
+    <canvas id="capacete" role="img" aria-label="Capacete espartano da Ares em 3D, que gira com o cursor"></canvas>
     <img class="reserva" src="assets/logo.webp" alt="Logo da Ares, um capacete espartano" hidden>
-    <div class="quem">
-      <h1>Team <span>Ares</span></h1>
-      <p class="papel">Equipe de robótica do Sertão da Paraíba.<br>25 vezes campeã.</p>
-      <div class="facetas" role="group" aria-label="Sobre a equipe">
-        <button type="button" aria-pressed="true" data-texto="Projetamos, construímos e programamos cada robô que levamos para a arena. Competimos em sumô, resgate e cabo de guerra.">Quem somos</button>
-        <button type="button" aria-pressed="false" data-texto="A Ares nasceu no IFPB de Catolé do Rocha, em 2019. Hoje compete por Cajazeiras, no IFSertãoPB.">Origem</button>
-        <button type="button" aria-pressed="false" data-texto="Representar o Brasil no mundial de robótica, na Grécia. A vaga veio com o ouro na Liga Nacional, no Maranhão.">Próxima missão</button>
-      </div>
-      <p class="faceta" id="faceta" aria-live="polite">Projetamos, construímos e programamos cada robô que levamos para a arena. Competimos em sumô, resgate e cabo de guerra.</p>
-      <p class="acoes"><a class="botao claro grande" href="#hall">Conhecer a equipe</a></p>
-    </div>
+    <p class="lema">Equipe de robótica do Sertão da Paraíba</p>
+    <a class="missao" href="#contato">Próxima parada: mundial na Grécia</a>
   </section>
 
   <section id="hall">
-    <div class="cabeca">
+    <div class="historia">
       <h2>Hall da Fama</h2>
-      <div class="anos" role="group" aria-label="Escolha o ano da equipe"></div>
+      <div aria-live="polite">
+        <p class="frase"></p>
+        <ul class="feitos"></ul>
+      </div>
     </div>
     <div class="formacao">
       <b class="ano-fundo" aria-hidden="true"></b>
       <div class="pessoas"></div>
     </div>
     <ul class="nomes"></ul>
-    <div class="ficha-ano" aria-live="polite">
-      <p class="frase"></p>
-      <div class="feitos"><p class="conta"></p><ul></ul></div>
-    </div>
+    <div class="anos" role="group" aria-label="Escolha o ano da equipe"></div>
   </section>
 
   <section id="titulos">
-    <div class="placar">
-      <h2><b id="total">25</b> vezes campeã</h2>
-      <div class="titulo-atual" aria-live="polite"><h3></h3><p></p></div>
-    </div>
+    <h2><span id="total">25</span> títulos</h2>
+    <div class="titulo-atual" aria-live="polite"><h3></h3><p></p></div>
     <div class="lancas" role="group" aria-label="Cada lança é um título. Escolha uma."></div>
-    <p class="dica"><span class="com-mouse">Cada lança é um título. Passe o mouse para ver.</span><span class="com-toque">Cada lança é um título. Deslize o dedo para ver.</span></p>
   </section>
 
   <section id="arena">
-    <div class="arena">
-      <div class="leitura">
-        <h2>Arena</h2>
-        <ul class="provas">
-          <li><button type="button" data-prova="sumo" aria-pressed="true">Sumô</button></li>
-          <li><button type="button" data-prova="resgate" aria-pressed="false">Resgate</button></li>
-          <li><button type="button" data-prova="cabo" aria-pressed="false">Cabo de guerra</button></li>
-        </ul>
-        <div aria-live="polite">
-          <p class="regra" id="regra"></p>
-          <p class="comando" id="comando"></p>
-        </div>
-      </div>
-      <div class="pista"><canvas id="pista" role="img" aria-label="Demonstração interativa da prova escolhida"></canvas><p class="aviso" id="aviso" aria-live="polite"></p></div>
+    <div class="provas" role="group" aria-label="Escolha a prova">
+      <h2>Arena</h2>
+      <button type="button" data-prova="sumo" aria-pressed="true">Sumô</button>
+      <button type="button" data-prova="resgate" aria-pressed="false">Resgate</button>
+      <button type="button" data-prova="cabo" aria-pressed="false">Cabo de guerra</button>
     </div>
+    <div class="pista"><canvas id="pista" role="img" aria-label="Demonstração interativa da prova escolhida"></canvas><p class="aviso" id="aviso" aria-live="polite"></p></div>
+    <div class="instrucao" aria-live="polite"><p id="regra"></p><p id="comando"></p></div>
   </section>
 
   <section id="imprensa">
     <h2>Na imprensa</h2>
-    <div class="jornal">
-      <div class="destaque" aria-live="polite">
-        <blockquote></blockquote>
-        <p class="autor"></p>
-        <a class="ler" target="_blank" rel="noopener">Ler a matéria <span aria-hidden="true">&#8599;</span></a>
-      </div>
-      <ol class="manchetes"></ol>
-    </div>
+    <ol class="manchetes"></ol>
   </section>
 </main>
 
 <footer id="contato">
-  <div class="chamada">
-    <h2 id="chamada">Ares rumo à Grécia</h2>
-    <p id="chamada-sub">A vaga no mundial está garantida. Falta a viagem. Fale com a equipe para apoiar.</p>
+  <h2>Rumo à Grécia</h2>
+  <div class="apoio">
+    <p>A vaga no mundial está garantida. Falta a viagem. Fale com a equipe para apoiar.</p>
+    <ul>
+      <li><a href="https://wa.me/5584996183946" target="_blank" rel="noopener">WhatsApp</a></li>
+      <li><a href="https://www.instagram.com/tomasfreitas2177/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="mailto:tomassoaresdefreitas@gmail.com">E-mail</a></li>
+    </ul>
   </div>
-  <ul class="redes">
-    <li style="--tom:#25d366;--icone:url(assets/social/whatsapp.svg)"><a href="https://wa.me/5584996183946" target="_blank" rel="noopener" data-titulo="WhatsApp" data-sub="Conversar com o capitão, Tomás Freitas"><i aria-hidden="true"></i><span>WhatsApp</span></a></li>
-    <li style="--tom:#ff4f8b;--icone:url(assets/social/instagram.svg)"><a href="https://www.instagram.com/tomasfreitas2177/" target="_blank" rel="noopener" data-titulo="Instagram" data-sub="@tomasfreitas2177"><i aria-hidden="true"></i><span>Instagram</span></a></li>
-    <li style="--tom:#ff6b57;--icone:url(assets/social/email.svg)"><a href="mailto:tomassoaresdefreitas@gmail.com" data-titulo="E-mail" data-sub="tomassoaresdefreitas@gmail.com"><i aria-hidden="true"></i><span>E-mail</span></a></li>
-  </ul>
-  <p class="fim">Team Ares, Cajazeiras, Paraíba</p>
 </footer>
 
 <script src="js/dados.js"></script>
