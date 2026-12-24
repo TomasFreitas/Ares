@@ -19,17 +19,15 @@
   }
   trio.addEventListener('pointermove', e => {
     const r = trio.getBoundingClientRect(), x = (e.clientX - r.left) / r.width + ((e.clientY - r.top) / r.height - .5) * .068;
-    abre(x < .31 ? 0 : x < .69 ? 1 : 2);
+    abre(x < .333 ? 0 : x < .667 ? 1 : 2);
   });
   trio.addEventListener('pointerleave', () => abre(-1));
 
-  // cada nome ocupa a largura da sua faixa
+  // os três nomes têm o mesmo tamanho: o maior em que o mais comprido cabe na faixa
   function ajusta() {
-    faixas.forEach(f => {
-      const nome = $('b', f), cabe = parseFloat(getComputedStyle(f).getPropertyValue('--cabe')) / 100 * innerWidth;
-      nome.style.fontSize = '100px';
-      nome.style.fontSize = Math.min(100 * cabe / nome.offsetWidth, trio.clientHeight * .33) + 'px';
-    });
+    trio.style.setProperty('--corpo', '100px');
+    const largo = Math.max(...faixas.map(f => $('b', f).offsetWidth));
+    trio.style.setProperty('--corpo', Math.min(24 * innerWidth / largo, trio.clientHeight * .33) + 'px');
   }
   new ResizeObserver(ajusta).observe(trio);
   document.fonts.ready.then(ajusta);
