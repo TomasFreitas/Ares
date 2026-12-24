@@ -7,8 +7,8 @@ Site do Team Ares, equipe de robótica do Sertão da Paraíba, 25 vezes campeã 
 - **Início:** o capacete da logo em 3D, oco e esculpido. Vira com o cursor; arrastando, dá a volta inteira e volta com mola.
 - **História:** sete capítulos, de 2019 ao mundial. O mapa se afasta e traça as viagens de cada temporada.
 - **Nossa equipe:** quem é a Ares hoje, com o papel de cada pessoa.
-- **Hall da Fama:** a formação de cada ano, de 2019 até hoje, com a frase e os destaques da temporada.
 - **Títulos:** o total e um placar por prova, que abre para mostrar cada conquista.
+- **Hall da Fama:** a formação de cada ano, de 2019 até hoje, com a frase e os destaques da temporada.
 - **Na imprensa:** a matéria mais recente em destaque, uma fala da equipe e as demais matérias, com link para a fonte.
 - **Contato:** o caminho para apoiar a viagem ao mundial.
 
@@ -31,7 +31,7 @@ Todo o conteúdo fica em [`js/dados.js`](js/dados.js):
 | Integrantes e fotos | `PESSOAS` |
 | Equipe atual | `EQUIPE` |
 | Capítulos da história e lugares do mapa | `HISTORIA` e `LUGARES` |
-| Equipe, frase e destaques de cada ano | `ANOS` |
+| Equipe, capitão, frase e destaques de cada ano | `ANOS` |
 | Títulos | `TITULOS` |
 | Matérias | `IMPRENSA` |
 
