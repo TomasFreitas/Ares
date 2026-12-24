@@ -1,6 +1,6 @@
 // Nossa equipe: três faixas na diagonal, com o capitão no meio. A faixa sob o cursor abre espaço.
 (() => {
-  const trio = $('.trio');
+  const secao = $('#equipe'), trio = $('.trio');
   const faixas = EQUIPE.map(({ id, papel, texto }, i) => {
     const { nome, foto } = PESSOAS[id];
     const faixa = cria('div', { className: 'faixa' },
@@ -15,7 +15,7 @@
   });
 
   function abre(i) {
-    faixas.forEach((f, k) => { f.classList.toggle('perto', k === i); trio.classList.toggle('t' + k, k === i); });
+    faixas.forEach((f, k) => { f.classList.toggle('perto', k === i); secao.classList.toggle('t' + k, k === i); });
   }
   trio.addEventListener('pointermove', e => {
     const r = trio.getBoundingClientRect(), x = (e.clientX - r.left) / r.width + ((e.clientY - r.top) / r.height - .5) * .068;
@@ -35,6 +35,6 @@
 
   // na primeira vez em que aparece, uma faixa corta a outra
   if (calmo) return;
-  trio.classList.add('espera');
-  aoVer(trio, v => v && trio.classList.remove('espera'), .35);
+  secao.classList.add('espera');
+  aoVer(trio, v => v && secao.classList.remove('espera'), .35);
 })();
