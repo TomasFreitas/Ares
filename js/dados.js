@@ -1,14 +1,48 @@
 // Todo o conteúdo editável do site mora aqui: integrantes, anos, títulos e imprensa.
 
 // Sem foto? Deixe `foto` de fora: o site desenha uma silhueta no lugar.
+// `historia` são os parágrafos do perfil. `fala` é citação literal e é opcional.
 const PESSOAS = {
-  alex: { nome: 'Alexsandro Trindade', papel: 'Treinador', foto: 'assets/equipe/alex.webp?v=4' },
-  tomas: { nome: 'Tomás Freitas', papel: 'Engenheiro', foto: 'assets/equipe/tomas.webp?v=4' },
-  fernando: { nome: 'Fernando Otto', papel: 'Programador', foto: 'assets/equipe/fernando.webp?v=4' },
-  jeffersson: { nome: 'Jeffersson Kauan', papel: 'Programador', foto: 'assets/equipe/jeffersson.webp?v=4' },
-  raisla: { nome: 'Raisla Fernandes', papel: 'Integrante' },
-  alan: { nome: 'Alan Brito', papel: 'Integrante' },
-  ian: { nome: 'Ian Andrade', papel: 'Integrante' }
+  ian: { nome: 'Ian Andrade', papel: 'Fundador',
+    historia: [
+      'Ian começou na robótica em 2017, na Escola Estadual Daniel Carneiro. Em 2018, disputou sua primeira Olimpíada Brasileira de Robótica e voltou com o prêmio de melhor escola pública.',
+      'Em 2019, entrou no IFPB de Catolé do Rocha e foi direto procurar o professor Alexsandro, que conhecia como adversário. Fundou a equipe e deu a ela o nome do deus grego da guerra. Dos colegas que começaram com ele, nenhum outro ficou até o fim.',
+      'Na estreia, com um robô de Lego, a Ares foi 3º lugar na regional e melhor escola pública na estadual. Em 2022, depois da pandemia, Ian voltou com dois novatos, Fernando e Alan, e deixou a equipe no pódio da Paraíba.'
+    ],
+    fala: 'Eu pensei: Ares, o deus da guerra. E aí eu falei: não, vai ser Ares e vamos.' },
+  alex: { nome: 'Alexsandro Trindade', papel: 'Treinador', foto: 'assets/equipe/alex.webp?v=4',
+    historia: [
+      'Pioneiro da robótica no sertão paraibano, o professor Alexsandro já treinava equipes no IFPB de Catolé do Rocha antes de a Ares existir.',
+      'Em 2019, recebeu Ian no processo seletivo e o incentivou a seguir na robótica. Dali saiu a primeira Ares. Desde então, treinou todas as formações, até a que vai ao mundial na Grécia.'
+    ],
+    fala: 'Eles treinavam manhã, tarde e noite, mesmo na greve eles iam.' },
+  fernando: { nome: 'Fernando Otto', papel: 'Programador', foto: 'assets/equipe/fernando.webp?v=4',
+    historia: [
+      'Fernando entrou em 2022, pelo processo seletivo de robótica, no 1º ano do curso técnico em informática do IFPB de Catolé do Rocha. É o estudante com mais temporadas na Ares.',
+      'Foi o capitão em 2023 e 2024, os dois anos em que a equipe venceu a Paraíba na Olimpíada Brasileira de Robótica. Hoje segue no código: é ele quem ensina o robô a ler a pista e a decidir sozinho.'
+    ] },
+  alan: { nome: 'Alan Brito', papel: 'Integrante',
+    historia: [
+      'Alan entrou em 2022, no mesmo processo seletivo de Fernando, quando a Ares recomeçava depois da pandemia. Os dois eram do 1º ano do curso técnico em informática.',
+      'Ficou por três temporadas: a do pódio estadual, em 2022, e as duas em que a equipe chegou à final nacional da Olimpíada Brasileira de Robótica, em Salvador e em Goiânia.'
+    ] },
+  tomas: { nome: 'Tomás Freitas', papel: 'Engenheiro', foto: 'assets/equipe/tomas.webp?v=4',
+    historia: [
+      'Tomás chegou em 2023, no 2º ano do curso técnico em informática do IFPB de Catolé do Rocha. Hoje estuda Análise e Desenvolvimento de Sistemas no campus de Cajazeiras, para onde a equipe também foi.',
+      'É o atual capitão da Ares e participa de cada robô do começo ao fim, da engenharia à programação.'
+    ],
+    fala: 'Conseguimos compreender que a vitória só vem com muita batalha e esforço, e que persistir é o mais importante.' },
+  raisla: { nome: 'Raisla Fernandes', papel: 'Integrante',
+    historia: [
+      'Raisla fez parte da Ares em 2023 e 2024. Esteve na equipe do primeiro título estadual da Olimpíada Brasileira de Robótica e na que terminou como a quarta melhor do Brasil.',
+      'No dia do bicampeonato estadual, contou à imprensa o que o caminho exigiu.'
+    ],
+    fala: 'A robótica mudou a minha vida. Foi um processo difícil, tivemos que fazer muitas mudanças no nosso robô, mas chegou ao ponto de não encontrar nenhum erro.' },
+  jeffersson: { nome: 'Jeffersson Kauan', papel: 'Programador', foto: 'assets/equipe/jeffersson.webp?v=4',
+    historia: [
+      'Jeffersson entrou na fase de Cajazeiras, como colega de Tomás no curso de Análise e Desenvolvimento de Sistemas do IFPB.',
+      'Os dois foram juntos à final nacional do Torneio Juvenil de Robótica, em São Paulo, e voltaram com o 2º lugar e a vaga para o Chile. Competiu pela Ares em 2025 e 2026.'
+    ] }
 };
 
 // A formação de 2027, da esquerda para a direita, com o capitão no meio.
@@ -29,10 +63,10 @@ const ANOS = [
   { ano: 2022, capitao: 'ian', equipe: ['fernando', 'ian', 'alex'], atras: ['alan'],
     frase: 'Depois da pandemia, a Ares volta com uma formação nova e vence os primeiros títulos, no sumô online.',
     feitos: ['3º lugar na etapa estadual da OBR', '2º lugar na Viagem ao Centro da Terra, International Tournament of Robots', 'Vice-campeã na Viagem ao Centro da Terra, Torneio Juvenil de Robótica'] },
-  { ano: 2023, capitao: 'tomas', equipe: ['fernando', 'tomas', 'alex'], atras: ['alan', 'raisla'],
+  { ano: 2023, capitao: 'fernando', equipe: ['fernando', 'tomas', 'alex'], atras: ['alan', 'raisla'],
     frase: 'Três estudantes do interior do Rio Grande do Norte cruzam a divisa para estudar no IFPB de Catolé do Rocha. Vem o primeiro título estadual da OBR.',
     feitos: ['8º lugar do Brasil na OBR, em Salvador', 'Prêmio de Melhor Estratégia de Resgate na OBR nacional', 'Finalista da Mostra Nacional de Robótica, com bolsa CNPq Júnior'] },
-  { ano: 2024, capitao: 'tomas', equipe: ['fernando', 'tomas', 'alex'], atras: ['alan', 'raisla'],
+  { ano: 2024, capitao: 'fernando', equipe: ['fernando', 'tomas', 'alex'], atras: ['alan', 'raisla'],
     frase: 'Bicampeã estadual da OBR e quarta melhor equipe do Brasil.',
     feitos: ['4º lugar do Brasil na OBR, em Goiânia', 'Prêmio de Divulgação Científica na OBR nacional', 'Convocada para a Super Regional das Américas e para a RoboCup 2025'] },
   { ano: 2025, capitao: 'tomas', equipe: ['fernando', 'tomas', 'alex'], atras: ['jeffersson'],
@@ -58,7 +92,7 @@ const TJR = 'Torneio Juvenil de Robótica', OBR = 'Olimpíada Brasileira de Rob�
 // `quadro` é o que o mapa mostra ([oeste, sul, leste, norte], em graus), `destaque` são as regiões em preto.
 const HISTORIA = [
   { ano: '2019', parada: 'Catolé do Rocha', feito: 'O começo', prova: 'IFPB de Catolé do Rocha',
-    texto: 'Ian Andrade e o professor Alexsandro Trindade formam a primeira Ares.',
+    texto: 'Ian Andrade entra no instituto, procura o professor Alexsandro Trindade e funda a equipe.',
     quadro: [-39, -8.5, -34.6, -5.7], destaque: [], rota: ['catole'] },
   { ano: '2022', parada: 'Online', feito: '2 títulos', prova: `${ITR} e final nacional do ${TJR}, online`,
     texto: 'Os primeiros da história, no Sumô 1,5 kg, sem sair de casa.',
@@ -138,13 +172,13 @@ const IMPRENSA = [
     manchete: 'Alunos do IFPB de Catolé do Rocha se classificaram para competição nacional de robótica' },
   { veiculo: 'Portal IFPB', data: '5 set 2023', url: 'https://www.ifpb.edu.br/noticias/2023/09/grupo-de-robotica-de-catole-do-rocha-se-classifica-para-etapa-final-da-obr',
     manchete: 'Grupo de robótica de Catolé do Rocha se classifica para etapa final da OBR',
-    trecho: 'Conseguimos compreender que a vitória só vem com muita batalha e esforço, e que persistir é o mais importante.', quem: 'Tomás Freitas, capitão' },
+    trecho: 'Conseguimos compreender que a vitória só vem com muita batalha e esforço, e que persistir é o mais importante.', quem: 'Tomás Freitas, integrante' },
   { veiculo: 'Governo da Paraíba', data: '3 set 2023', url: 'https://fundac.pb.gov.br/diretas/secretaria-da-ciencia-tecnologia-inovacao-e-ensino-superior/noticias/estudantes-mostram-talento-e-conhecimento-na-olimpiada-brasileira-de-robotica',
     manchete: 'Estudantes mostram talento e conhecimento na Olimpíada Brasileira de Robótica',
-    fala: true, trecho: 'Começamos a rodada da regional em 10º lugar e terminamos campeões estaduais.', quem: 'Tomás Freitas, capitão' },
+    fala: true, trecho: 'Começamos a rodada da regional em 10º lugar e terminamos campeões estaduais.', quem: 'Tomás Freitas, integrante' },
   { veiculo: 'Governo da Paraíba', data: '1 set 2023', url: 'https://fundac.pb.gov.br/diretas/secretaria-da-ciencia-tecnologia-inovacao-e-ensino-superior/noticias/etapa-estadual-da-obr-classifica-quatro-equipes-para-competicao-nacional',
     manchete: 'Etapa estadual da OBR classifica quatro equipes para competição nacional',
-    trecho: 'Todo mundo se ajuda. Se não for assim, o negócio não anda para canto nenhum.', quem: 'Tomás Freitas, capitão' },
+    trecho: 'Todo mundo se ajuda. Se não for assim, o negócio não anda para canto nenhum.', quem: 'Tomás Freitas, integrante' },
   { veiculo: 'Portal IFPB', data: '12 set 2022', url: 'https://www.ifpb.edu.br/campus/catoledorocha/noticias/2022/09/alunos-do-campus-catole-do-rocha-sao-destaque-na-etapa-estadual-da-olimpiada-brasileira-de-robotica-edicao-2022',
     manchete: 'Estudantes de Catolé irão para a nacional da Olimpíada Brasileira de Robótica',
     trecho: 'A robótica é algo que nos desperta um grande interesse.', quem: 'Equipe Ares' },

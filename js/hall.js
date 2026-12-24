@@ -3,7 +3,6 @@
   const palco = $('.formacao'), pessoas = $('.pessoas'), nomes = $('.nomes'), anos = $('.anos'), fundo = $('.ano-fundo');
   const pausa = palco.appendChild(cria('p', { className: 'pausa' }));
   const frase = $('#hall .frase'), lista = $('#hall .feitos');
-  const SILHUETA = `<svg viewBox="0 0 668 740" aria-hidden="true"><path d="M334 62c-86 0-134 62-132 156 1 88 34 152 60 178v62C200 486 96 510 50 566 14 612 0 700 0 800v258h668V800c0-100-14-188-50-234-46-56-150-80-212-108v-62c26-26 59-90 60-178 2-94-46-156-132-156z"/></svg>`;
 
   ANOS.forEach(a => {
     const b = cria('button', { type: 'button', textContent: a.ano });
@@ -17,11 +16,12 @@
     if (p.foto) el.append(cria('img', { src: p.foto, alt: p.nome, width: 668, height: 740, draggable: false }));
     else el.innerHTML = SILHUETA;
     el.addEventListener('pointerenter', () => acende(id));
-    el.addEventListener('click', () => acende(id));
+    el.addEventListener('click', () => conhece(id));
     pessoas.append(el);
     todas[id] = el;
   }
   let atual, aceso = null;
+  const conhece = id => document.dispatchEvent(new CustomEvent('conhecer', { detail: id }));
 
   function acende(id) {
     aceso = id;
@@ -64,7 +64,8 @@
     palco.classList.toggle('parado', !!a.pausa);
     if (!calmo) fundo.animate([{ transform: 'translateY(35%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 600, easing: 'cubic-bezier(.2,.8,.2,1)' });
     nomes.replaceChildren(...todos(a).map(id => {
-      const p = PESSOAS[id], li = cria('li', {}, cria('strong', { textContent: p.nome }), cria('span', { textContent: papel(id, a) }));
+      const p = PESSOAS[id], botao = cria('button', { type: 'button' }, cria('strong', { textContent: p.nome }), cria('span', { textContent: papel(id, a) })), li = cria('li', {}, botao);
+      botao.addEventListener('click', () => conhece(id));
       li.dataset.id = id;
       li.addEventListener('pointerenter', () => acende(id));
       li.addEventListener('pointerleave', () => acende(null));
@@ -88,6 +89,7 @@
   palco.addEventListener('pointerleave', () => acende(null));
   // abre na temporada atual
   mostra(ANOS.at(-1));
+  document.addEventListener('temporada', e => { mostra(ANOS.find(a => a.ano === e.detail)); $('#hall').scrollIntoView(); });
   new ResizeObserver(posiciona).observe(palco);
   reserva(frase, ANOS.map(a => a.frase));
   reserva(lista, ANOS, destaca);
