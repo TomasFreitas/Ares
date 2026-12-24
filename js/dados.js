@@ -21,7 +21,7 @@ const PESSOAS = {
       'Fernando entrou em 2022, pelo processo seletivo de robótica, no 1º ano do curso técnico em informática do IFPB de Catolé do Rocha.',
       'Foi o capitão em 2023 e 2024, os dois anos em que a equipe venceu a Paraíba na Olimpíada Brasileira de Robótica. Hoje segue no código: é ele quem ensina o robô a ler a pista e a decidir sozinho.'
     ] },
-  alan: { nome: 'Alan Brito', papel: 'Integrante',
+  alan: { nome: 'Alan Brito', papel: 'Integrante', foto: 'assets/equipe/alan.webp?v=4',
     historia: [
       'Alan entrou em 2022, junto com Fernando e Tomás, quando a Ares recomeçava depois da pandemia. Era aluno do 1º ano do curso técnico em informática.',
       'Ficou por três temporadas: a do pódio estadual, em 2022, e as duas em que a equipe chegou à final nacional da Olimpíada Brasileira de Robótica, em Salvador e em Goiânia.'
@@ -32,7 +32,7 @@ const PESSOAS = {
       'É o atual capitão da Ares e participa de cada robô do começo ao fim, da engenharia à programação.'
     ],
     fala: 'Conseguimos compreender que a vitória só vem com muita batalha e esforço, e que persistir é o mais importante.' },
-  raisla: { nome: 'Raisla Fernandes', papel: 'Integrante',
+  raisla: { nome: 'Raisla Fernandes', papel: 'Integrante', foto: 'assets/equipe/raisla.webp?v=4',
     historia: [
       'Raisla fez parte da Ares em 2023 e 2024. Esteve na equipe do primeiro título estadual da Olimpíada Brasileira de Robótica e na que terminou como a quarta melhor do Brasil.',
       'No dia do bicampeonato estadual, contou à imprensa o que o caminho exigiu.'
