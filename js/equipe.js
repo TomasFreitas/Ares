@@ -9,6 +9,7 @@
     const ficha = cria('li', {}, cria('h3', { textContent: nome }), cria('b', { textContent: papel }), cria('p', { textContent: texto }));
     ficha.addEventListener('pointerenter', () => abre(i));
     ficha.addEventListener('pointerleave', () => abre(-1));
+    for (const el of [faixa, ficha]) el.addEventListener('click', () => document.dispatchEvent(new CustomEvent('conhecer', { detail: id })));
     trio.append(faixa);
     $('.titulares').append(ficha);
     return faixa;

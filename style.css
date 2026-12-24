@@ -116,6 +116,9 @@ main{--folga:clamp(96px,17vh,190px);background:#fff}
 .nomes li{position:absolute;left:calc(max(280px,27%));top:16px;width:var(--w);transform:translateX(calc(var(--x) - 50%));transition:opacity .25s}
 .nomes.solto{display:flex;justify-content:space-around;gap:10px;padding:16px var(--margem)}
 .nomes.solto li{position:static;width:auto;transform:none}
+.nomes button{width:100%;line-height:inherit}
+.nomes button:hover strong{text-decoration:underline;text-underline-offset:4px}
+.pessoa.presente,.faixa,.titulares li{cursor:pointer}
 .nomes strong{display:block;font-size:15px;line-height:1.25}
 .nomes span{color:var(--cinza);font-size:13px}
 .nomes.foco li:not(.aceso){opacity:.35}
@@ -124,6 +127,45 @@ main{--folga:clamp(96px,17vh,190px);background:#fff}
 .anos button:hover{color:#fff}
 .anos [aria-pressed="true"]{background:#fff;color:#000!important}
 .anos button:focus-visible{outline-offset:-5px}
+
+/* Quem faz a Ares: uma faixa por pessoa; a escolhida abre e as outras viram lombadas */
+#integrantes{padding-bottom:var(--folga);color:#0a0a0b;scroll-margin-top:24px}
+#integrantes .chama{padding-bottom:22px}
+#integrantes .chama p{max-width:44ch;font-size:clamp(17px,1.35vw,24px)}
+.mural{display:flex;height:max(560px,calc(100svh - 56px - 46px - clamp(50px,5.3vw,99px)));overflow:hidden}
+.integrante{--fundo:var(--sangue);--tinta:#fff;--sombra:#45080f;position:relative;flex:1 1 0;min-width:0;overflow:hidden;background:var(--fundo);color:var(--tinta);transition:flex-grow .7s var(--sai)}
+.integrante:nth-child(3n+2){--fundo:var(--aco);--tinta:#0a0a0b;--sombra:#8d939d}
+.integrante:nth-child(3n){--fundo:#aab0ba;--tinta:#0a0a0b;--sombra:#5f656f}
+.integrante.escolhido{flex-grow:12}
+.integrante>img,.integrante>svg{position:absolute;left:50%;bottom:-1px;height:min(78%,29vw);width:auto;max-width:none;aspect-ratio:668/740;transform:translateX(-50%);transform-origin:50% 100%;pointer-events:none;transition:transform .7s var(--sai),left .7s var(--sai),height .7s var(--sai)}
+.integrante>svg{fill:var(--sombra)}
+.integrante:hover>img,.integrante:hover>svg{transform:translateX(-50%) scale(1.05)}
+.aberto .integrante:not(.escolhido)>:is(img,svg){transform:translate(-50%,102%)}
+.escolhido>img,.escolhido>svg{left:77%;height:min(94%,38vw);transform:translateX(-50%)!important}
+.cartaz{position:absolute;inset:0;z-index:1;width:100%;padding:26px 1.1vw;text-align:left;display:flex;flex-direction:column;align-items:flex-start}
+.cartaz:focus-visible{outline-offset:-6px}
+.cartaz b,.cartaz i{font-weight:900;font-stretch:62%;font-style:normal;text-transform:uppercase;line-height:.9;white-space:nowrap}
+.cartaz b{font-size:2.4vw}
+.cartaz span{margin-top:6px;font-size:15px;font-weight:600;white-space:nowrap}
+.cartaz b,.cartaz span{transition:opacity .3s .3s}
+.cartaz i{position:absolute;left:50%;top:26px;writing-mode:vertical-rl;translate:-50% 0;font-size:min(3.7vw,66px);opacity:0;transition:opacity .2s}
+.aberto .cartaz :is(b,span){opacity:0;transition-delay:0s;transition-duration:.15s}
+.aberto .cartaz i{opacity:1;transition:opacity .4s .3s}
+.escolhido .cartaz{visibility:hidden}
+.aberto .integrante:not(.escolhido):hover{--fundo:#0a0a0b;--tinta:#fff}
+.perfil{position:absolute;inset:0 auto 0 0;z-index:2;display:flex;flex-direction:column;width:37vw;padding:24px 0 22px var(--margem);opacity:0;visibility:hidden;transition:opacity .15s,visibility 0s .15s}
+.escolhido .perfil{opacity:1;visibility:visible;transition:opacity .4s .35s}
+.perfil h3{font-size:clamp(46px,4.6vw,88px);white-space:nowrap;outline:0}
+.perfil .funcao{margin:8px 0 12px;font-size:18px;font-weight:700}
+.perfil p{margin-bottom:10px;font-size:clamp(15px,1.06vw,19px);line-height:1.42;text-wrap:pretty}
+.perfil blockquote{margin-top:4px;font-size:clamp(17px,1.32vw,24px);font-weight:700;font-stretch:88%;line-height:1.25;text-wrap:pretty}
+.temporadas{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:auto;padding-top:10px}
+.temporadas span{width:100%;font-weight:700}
+.temporadas button{padding:7px 11px;background:#0a0a0b;color:#fff;font-weight:700;font-variant-numeric:tabular-nums;transition:background .2s,color .2s}
+.temporadas button:hover{background:#fff;color:#0a0a0b}
+.fecha{position:absolute;right:18px;top:20px;z-index:3;padding:10px 16px;background:#0a0a0b;color:#fff;font-weight:700;opacity:0;visibility:hidden;transition:opacity .15s,visibility 0s .15s}
+.escolhido .fecha{opacity:1;visibility:visible;transition:opacity .3s .4s}
+.fecha:hover{background:#fff;color:#0a0a0b}
 
 /* Títulos: o total de um lado, o placar por prova do outro */
 #titulos{display:grid;grid-template-columns:34% 1fr;gap:0 clamp(28px,4vw,72px);align-items:start;min-height:calc(100svh - 56px);padding:44px var(--margem) 40px;background:var(--preto)}
@@ -189,7 +231,7 @@ main{--folga:clamp(96px,17vh,190px);background:#fff}
   .hero{height:calc(100svh - 92px)}
   h1{top:3%;font-size:47vw}
   .lema,.missao{bottom:22px;font-size:16px}
-  nav span{display:none}
+  nav span,nav a[href="#integrantes"]{display:none}
   .viagem{top:92px;height:calc(100svh - 92px);grid-template:40svh minmax(0,1fr) auto/1fr}
   .mapa{grid-row:1;border-left:0;border-bottom:2px solid #0a0a0b}
   .paradas button{padding:16px 0}
