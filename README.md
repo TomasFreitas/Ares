@@ -32,7 +32,7 @@ Todo o conteúdo fica em [`js/dados.js`](js/dados.js):
 | Equipe atual | `EQUIPE` |
 | Paradas da história (nacionais e internacionais) e lugares do mapa | `HISTORIA` e `LUGARES` |
 | Equipe, capitão, frase e destaques de cada ano | `ANOS` |
-| Ordem das pessoas na foto de todos e na barra de nomes | `TODOS` |
+| Ordem das pessoas na parede de integrantes | `ORDEM` |
 | Títulos | `TITULOS` |
 | Matérias | `IMPRENSA` |
 

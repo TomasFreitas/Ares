@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=41">
+<link rel="stylesheet" href="style.css?v=45">
 </head>
 <body>
 <a class="skip" href="#historia">Ir para o conteúdo</a>
@@ -61,23 +61,28 @@
   </section>
 
   <section id="hall">
-    <div class="historia">
+    <div class="chama">
       <h2>Hall da Fama</h2>
-      <div class="textos" aria-live="polite">
-        <div class="do-ano">
+      <div class="modos" role="group" aria-label="Ver o Hall da Fama por">
+        <button type="button">Equipes</button>
+        <button type="button">Integrantes</button>
+      </div>
+    </div>
+    <div class="palcos">
+      <div class="equipes">
+        <div class="historia" aria-live="polite">
           <p class="frase"></p>
           <ul class="feitos"></ul>
         </div>
-        <div class="ficha"></div>
+        <div class="formacao">
+          <b class="ano-fundo" aria-hidden="true"></b>
+          <div class="pessoas"></div>
+        </div>
+        <ul class="nomes"></ul>
+        <div class="anos" role="group" aria-label="Escolha o ano da equipe"></div>
       </div>
+      <ul class="mural"></ul>
     </div>
-    <div class="formacao">
-      <b class="ano-fundo" aria-hidden="true"></b>
-      <div class="pessoas"></div>
-    </div>
-    <ul class="nomes"></ul>
-    <div class="anos" role="group" aria-label="Escolha o ano da equipe"></div>
-    <div class="elenco" role="group" aria-label="Escolha um integrante"></div>
   </section>
 
   <section id="imprensa">
@@ -110,13 +115,14 @@
   </div>
 </footer>
 
-<script src="js/dados.js?v=41"></script>
-<script src="js/base.js?v=41"></script>
-<script src="js/capacete.js?v=41"></script>
-<script src="js/equipe.js?v=41"></script>
-<script src="js/historia.js?v=41"></script>
-<script src="js/hall.js?v=41"></script>
-<script src="js/titulos.js?v=41"></script>
-<script src="js/imprensa.js?v=41"></script>
+<script src="js/dados.js?v=45"></script>
+<script src="js/base.js?v=45"></script>
+<script src="js/capacete.js?v=45"></script>
+<script src="js/equipe.js?v=45"></script>
+<script src="js/historia.js?v=45"></script>
+<script src="js/hall.js?v=45"></script>
+<script src="js/integrantes.js?v=45"></script>
+<script src="js/titulos.js?v=45"></script>
+<script src="js/imprensa.js?v=45"></script>
 </body>
 </html>
