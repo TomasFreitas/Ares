@@ -64,7 +64,7 @@ const HISTORIA = [
     texto: 'Os primeiros da história, no Sumô 1,5 kg, sem sair de casa.',
     quadro: [-42, -10.6, -33, -3], destaque: [], rota: ['catole'] },
   { ano: '2023', parada: 'Salvador', feito: '8º do Brasil', prova: `Final nacional da ${OBR}`,
-    texto: 'No mesmo ano, a Ares vence a Paraíba pela primeira vez.',
+    texto: 'No mesmo ano, mais um título no International Tournament of Robots, online, no Sumô 1,5 kg.',
     quadro: [-47, -18.6, -33.5, -2], destaque: ['29'], rota: ['catole', 'salvador'] },
   { ano: '2024', parada: 'Goiânia', feito: '4º do Brasil', prova: `Final nacional da ${OBR}`,
     texto: 'Bicampeã paraibana, a equipe volta com a convocação para a RoboCup.',
