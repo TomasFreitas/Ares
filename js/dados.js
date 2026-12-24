@@ -62,7 +62,7 @@ const ANOS = [
   { ano: 2021, equipe: [], pausa: 'Pandemia', frase: 'Mais um ano de espera. A volta vem em 2022, com uma formação nova.', feitos: [] },
   { ano: 2022, capitao: 'ian', equipe: ['fernando', 'ian', 'alex'], atras: ['alan'],
     frase: 'Depois da pandemia, a Ares volta com uma formação nova e vence os primeiros títulos, no sumô online.',
-    feitos: ['3º lugar na etapa estadual da OBR', '2º lugar na Viagem ao Centro da Terra, International Tournament of Robots', 'Vice-campeã na Viagem ao Centro da Terra, Torneio Juvenil de Robótica'] },
+    feitos: ['3º lugar na etapa estadual da OBR', '2º lugar no Enartec, do SESI de Sousa', '2º lugar na Viagem ao Centro da Terra, no International Tournament of Robots e no Torneio Juvenil de Robótica'] },
   { ano: 2023, capitao: 'fernando', equipe: ['tomas', 'fernando', 'alex'], atras: ['alan', 'raisla'],
     frase: 'Três estudantes do interior do Rio Grande do Norte cruzam a divisa para estudar no IFPB de Catolé do Rocha. Vem o primeiro título estadual da OBR.',
     feitos: ['8º lugar do Brasil na OBR, em Salvador', 'Prêmio de Melhor Estratégia de Resgate na OBR nacional', 'Finalista da Mostra Nacional de Robótica, com bolsa CNPq Júnior'] },
