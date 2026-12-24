@@ -1,48 +1,43 @@
 // Todo o conteúdo editável do site mora aqui: integrantes, anos, títulos e imprensa.
 
 // Sem foto? Deixe `foto` de fora: o site desenha uma silhueta no lugar.
-// `historia` são os parágrafos do perfil. `fala` é citação literal e é opcional.
+// A história tem três partes: `antes` da Ares, na `ares` e `hoje`, esta só para quem já saiu. Cada uma é um texto ou uma lista de parágrafos.
+// Parte sem informação fica de fora. `fala` é citação literal e é opcional.
 const PESSOAS = {
   ian: { nome: 'Ian Andrade', papel: 'Fundador',
-    historia: [
-      'Ian começou na robótica em 2017, na Escola Estadual Daniel Carneiro. Em 2018, disputou sua primeira Olimpíada Brasileira de Robótica e voltou com o prêmio de melhor escola pública.',
+    antes: 'Ian começou na robótica em 2017, na Escola Estadual Daniel Carneiro. Em 2018, disputou sua primeira Olimpíada Brasileira de Robótica e voltou com o prêmio de melhor escola pública.',
+    ares: [
       'Em 2019, entrou no IFPB de Catolé do Rocha e foi direto procurar o professor Alexsandro, que conhecia como adversário. Fundou a equipe e deu a ela o nome do deus grego da guerra. Dos colegas que começaram com ele, nenhum outro ficou até o fim.',
-      'Na estreia, com um robô de Lego, a Ares foi 3º lugar na regional e melhor escola pública na estadual. Em 2022, depois da pandemia, Ian voltou com três novatos, Fernando, Alan e Tomás, e deixou a equipe no pódio da Paraíba.'
+      'Na estreia, com um robô de Lego, a Ares foi 3º lugar na regional e melhor escola pública na estadual. Depois da pandemia, Ian voltou como capitão de uma formação nova e deixou a equipe no pódio da Paraíba.'
     ],
     fala: 'Eu pensei: Ares, o deus da guerra. E aí eu falei: não, vai ser Ares e vamos.' },
   alex: { nome: 'Alexsandro Trindade', papel: 'Treinador', foto: 'assets/equipe/alex.webp?v=4',
-    historia: [
-      'Pioneiro da robótica no sertão paraibano, o professor Alexsandro já treinava equipes no IFPB de Catolé do Rocha antes de a Ares existir.',
-      'Em 2019, recebeu Ian no processo seletivo e o incentivou a seguir na robótica. Dali saiu a primeira Ares. Desde então, treinou todas as formações, até a que vai ao mundial na Grécia.'
-    ],
+    antes: 'Pioneiro da robótica no sertão paraibano, o professor Alexsandro já treinava equipes no IFPB de Catolé do Rocha antes de a Ares existir.',
+    ares: 'Em 2019, recebeu Ian no processo seletivo e o incentivou a seguir na robótica. Dali saiu a primeira Ares. Desde então, treinou todas as formações, até a que vai ao mundial na Grécia.',
     fala: 'Eles treinavam manhã, tarde e noite, mesmo na greve eles iam.' },
   fernando: { nome: 'Fernando Otto', papel: 'Programador', foto: 'assets/equipe/fernando.webp?v=4',
-    historia: [
+    ares: [
       'Fernando entrou em 2022, pelo processo seletivo de robótica, no 1º ano do curso técnico em informática do IFPB de Catolé do Rocha.',
       'Foi o capitão em 2023 e 2024, os dois anos em que a equipe venceu a Paraíba na Olimpíada Brasileira de Robótica. Hoje segue no código: é ele quem ensina o robô a ler a pista e a decidir sozinho.'
     ] },
   alan: { nome: 'Alan Brito', papel: 'Integrante', foto: 'assets/equipe/alan.webp?v=4',
-    historia: [
-      'Alan entrou em 2022, junto com Fernando e Tomás, quando a Ares recomeçava depois da pandemia. Era aluno do 1º ano do curso técnico em informática.',
-      'Ficou por três temporadas: a do pódio estadual, em 2022, e as duas em que a equipe chegou à final nacional da Olimpíada Brasileira de Robótica, em Salvador e em Goiânia.'
-    ] },
+    ares: 'Alan competiu por três temporadas: a do pódio estadual, em 2022, e as duas em que a equipe chegou à final nacional da Olimpíada Brasileira de Robótica, em Salvador e em Goiânia.' },
   tomas: { nome: 'Tomás Freitas', papel: 'Engenheiro', foto: 'assets/equipe/tomas.webp?v=4',
-    historia: [
-      'Tomás entrou em 2022, junto com Fernando e Alan, quando cursava o técnico em informática no IFPB de Catolé do Rocha. Hoje estuda Análise e Desenvolvimento de Sistemas no campus de Cajazeiras, para onde a equipe também foi.',
-      'É o atual capitão da Ares e participa de cada robô do começo ao fim, da engenharia à programação.'
+    ares: [
+      'Atual capitão da Ares, Tomás participa de cada robô do começo ao fim, da engenharia à programação.',
+      'Fez o técnico em informática no IFPB de Catolé do Rocha e hoje cursa Análise e Desenvolvimento de Sistemas no campus de Cajazeiras, para onde a equipe também foi.'
     ],
     fala: 'Conseguimos compreender que a vitória só vem com muita batalha e esforço, e que persistir é o mais importante.' },
   raisla: { nome: 'Raisla Fernandes', papel: 'Integrante', foto: 'assets/equipe/raisla.webp?v=4',
-    historia: [
-      'Raisla fez parte da Ares em 2023 e 2024. Esteve na equipe do primeiro título estadual da Olimpíada Brasileira de Robótica e na que terminou como a quarta melhor do Brasil.',
+    ares: [
+      'Raisla fez parte da equipe do primeiro título estadual da Olimpíada Brasileira de Robótica, em 2023, e da que terminou como a quarta melhor do Brasil, em 2024.',
       'No dia do bicampeonato estadual, contou à imprensa o que o caminho exigiu.'
     ],
     fala: 'A robótica mudou a minha vida. Foi um processo difícil, tivemos que fazer muitas mudanças no nosso robô, mas chegou ao ponto de não encontrar nenhum erro.' },
   jeffersson: { nome: 'Jeffersson Kauan', papel: 'Programador', foto: 'assets/equipe/jeffersson.webp?v=4',
-    historia: [
-      'Jeffersson entrou na fase de Cajazeiras, como colega de Tomás no curso de Análise e Desenvolvimento de Sistemas do IFPB.',
-      'Os dois foram juntos à final nacional do Torneio Juvenil de Robótica, em São Paulo, e voltaram com o 2º lugar e a vaga para o Chile. Competiu pela Ares em 2025 e 2026.'
-    ] }
+    antes: 'De 2022 a 2024, Jeffersson competiu por outra equipe de robótica, a Spartacus.',
+    ares: 'Entrou em 2025, na mudança para Cajazeiras, e trabalhou na programação dos robôs. Logo no primeiro ano, a equipe foi vice-campeã nacional no Sumô 1,5 kg e garantiu a vaga para o Chile.',
+    hoje: 'Continua no curso de Análise e Desenvolvimento de Sistemas e trabalha como técnico de TI em uma empresa.' }
 };
 
 // A formação de 2027, da esquerda para a direita, com o capitão no meio.
