@@ -7,7 +7,7 @@ const PESSOAS = {
     historia: [
       'Ian começou na robótica em 2017, na Escola Estadual Daniel Carneiro. Em 2018, disputou sua primeira Olimpíada Brasileira de Robótica e voltou com o prêmio de melhor escola pública.',
       'Em 2019, entrou no IFPB de Catolé do Rocha e foi direto procurar o professor Alexsandro, que conhecia como adversário. Fundou a equipe e deu a ela o nome do deus grego da guerra. Dos colegas que começaram com ele, nenhum outro ficou até o fim.',
-      'Na estreia, com um robô de Lego, a Ares foi 3º lugar na regional e melhor escola pública na estadual. Em 2022, depois da pandemia, Ian voltou com dois novatos, Fernando e Alan, e deixou a equipe no pódio da Paraíba.'
+      'Na estreia, com um robô de Lego, a Ares foi 3º lugar na regional e melhor escola pública na estadual. Em 2022, depois da pandemia, Ian voltou com três novatos, Fernando, Alan e Tomás, e deixou a equipe no pódio da Paraíba.'
     ],
     fala: 'Eu pensei: Ares, o deus da guerra. E aí eu falei: não, vai ser Ares e vamos.' },
   alex: { nome: 'Alexsandro Trindade', papel: 'Treinador', foto: 'assets/equipe/alex.webp?v=4',
@@ -18,17 +18,17 @@ const PESSOAS = {
     fala: 'Eles treinavam manhã, tarde e noite, mesmo na greve eles iam.' },
   fernando: { nome: 'Fernando Otto', papel: 'Programador', foto: 'assets/equipe/fernando.webp?v=4',
     historia: [
-      'Fernando entrou em 2022, pelo processo seletivo de robótica, no 1º ano do curso técnico em informática do IFPB de Catolé do Rocha. É o estudante com mais temporadas na Ares.',
+      'Fernando entrou em 2022, pelo processo seletivo de robótica, no 1º ano do curso técnico em informática do IFPB de Catolé do Rocha.',
       'Foi o capitão em 2023 e 2024, os dois anos em que a equipe venceu a Paraíba na Olimpíada Brasileira de Robótica. Hoje segue no código: é ele quem ensina o robô a ler a pista e a decidir sozinho.'
     ] },
   alan: { nome: 'Alan Brito', papel: 'Integrante',
     historia: [
-      'Alan entrou em 2022, no mesmo processo seletivo de Fernando, quando a Ares recomeçava depois da pandemia. Os dois eram do 1º ano do curso técnico em informática.',
+      'Alan entrou em 2022, junto com Fernando e Tomás, quando a Ares recomeçava depois da pandemia. Era aluno do 1º ano do curso técnico em informática.',
       'Ficou por três temporadas: a do pódio estadual, em 2022, e as duas em que a equipe chegou à final nacional da Olimpíada Brasileira de Robótica, em Salvador e em Goiânia.'
     ] },
   tomas: { nome: 'Tomás Freitas', papel: 'Engenheiro', foto: 'assets/equipe/tomas.webp?v=4',
     historia: [
-      'Tomás chegou em 2023, no 2º ano do curso técnico em informática do IFPB de Catolé do Rocha. Hoje estuda Análise e Desenvolvimento de Sistemas no campus de Cajazeiras, para onde a equipe também foi.',
+      'Tomás entrou em 2022, junto com Fernando e Alan, quando cursava o técnico em informática no IFPB de Catolé do Rocha. Hoje estuda Análise e Desenvolvimento de Sistemas no campus de Cajazeiras, para onde a equipe também foi.',
       'É o atual capitão da Ares e participa de cada robô do começo ao fim, da engenharia à programação.'
     ],
     fala: 'Conseguimos compreender que a vitória só vem com muita batalha e esforço, e que persistir é o mais importante.' },
@@ -60,7 +60,7 @@ const ANOS = [
     feitos: ['3º lugar na etapa regional da OBR', 'Melhor Escola Pública na final estadual da OBR'] },
   { ano: 2020, equipe: [], pausa: 'Pandemia', frase: 'O ano em que tudo parou.', feitos: [] },
   { ano: 2021, equipe: [], pausa: 'Pandemia', frase: 'Mais um ano de espera. A volta vem em 2022, com uma formação nova.', feitos: [] },
-  { ano: 2022, capitao: 'ian', equipe: ['fernando', 'ian', 'alex'], atras: ['alan'],
+  { ano: 2022, capitao: 'ian', equipe: ['fernando', 'ian', 'alex'], atras: ['alan', 'tomas'],
     frase: 'Depois da pandemia, a Ares volta com uma formação nova e vence os primeiros títulos, no sumô online.',
     feitos: ['3º lugar na etapa estadual da OBR', '2º lugar no Enartec, do SESI de Sousa', '2º lugar na Viagem ao Centro da Terra, no International Tournament of Robots e no Torneio Juvenil de Robótica'] },
   { ano: 2023, capitao: 'fernando', equipe: ['tomas', 'fernando', 'alex'], atras: ['alan', 'raisla'],
