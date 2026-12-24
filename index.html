@@ -12,14 +12,14 @@
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <a class="skip" href="#hall">Ir para o conteúdo</a>
 <header class="topo">
   <a class="marca" href="#inicio"><img src="assets/logo.webp" alt="" width="30" height="31">Team Ares</a>
   <nav aria-label="Seções">
-    <a href="#hall">Hall da Fama</a><a href="#titulos">Títulos</a><a href="#arena">Arena</a><a href="#imprensa">Imprensa</a><a href="#contato">Contato</a>
+    <a href="#hall">Hall da Fama</a><a href="#titulos">Títulos</a><a href="#imprensa">Imprensa</a><a href="#contato">Contato</a>
   </nav>
 </header>
 
@@ -49,25 +49,14 @@
   </section>
 
   <section id="titulos">
-    <h2><span id="total">25</span> títulos</h2>
-    <div class="titulo-atual" aria-live="polite"><h3></h3><p></p></div>
-    <div class="lancas" role="group" aria-label="Cada lança é um título. Escolha uma."></div>
-  </section>
-
-  <section id="arena">
-    <div class="provas" role="group" aria-label="Escolha a prova">
-      <h2>Arena</h2>
-      <button type="button" data-prova="sumo" aria-pressed="true">Sumô</button>
-      <button type="button" data-prova="resgate" aria-pressed="false">Resgate</button>
-      <button type="button" data-prova="cabo" aria-pressed="false">Cabo de guerra</button>
-    </div>
-    <div class="pista"><canvas id="pista" role="img" aria-label="Demonstração interativa da prova escolhida"></canvas><p class="aviso" id="aviso" aria-live="polite"></p></div>
-    <div class="instrucao" aria-live="polite"><p id="regra"></p><p id="comando"></p></div>
+    <h2><b id="total">25</b> títulos</h2>
+    <div class="placar"></div>
   </section>
 
   <section id="imprensa">
     <h2>Na imprensa</h2>
-    <ol class="manchetes"></ol>
+    <div class="capa"></div>
+    <ul class="materias"></ul>
   </section>
 </main>
 
@@ -94,12 +83,11 @@
   </div>
 </footer>
 
-<script src="js/dados.js"></script>
+<script src="js/dados.js?v=4"></script>
 <script src="js/base.js"></script>
-<script src="js/capacete.js?v=16"></script>
-<script src="js/hall.js"></script>
-<script src="js/titulos.js"></script>
-<script src="js/arena.js"></script>
-<script src="js/imprensa.js"></script>
+<script src="js/capacete.js?v=21"></script>
+<script src="js/hall.js?v=4"></script>
+<script src="js/titulos.js?v=4"></script>
+<script src="js/imprensa.js?v=4"></script>
 </body>
 </html>

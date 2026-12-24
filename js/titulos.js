@@ -1,59 +1,40 @@
-// Títulos: uma lança por conquista. As lanças se erguem perto do cursor.
+// Títulos: um placar por prova. A barra mede quantos títulos; abrir mostra quais foram.
 (() => {
-  const campo = $('.lancas'), nome = $('.titulo-atual h3'), onde = $('.titulo-atual p'), total = $('#total');
-  const lancas = [];
-  for (const ano of [...new Set(TITULOS.map(t => t[0]))]) {
-    const grupo = cria('div', { className: 'grupo' }), fila = cria('div', { className: 'fila' });
-    const doAno = TITULOS.filter(t => t[0] === ano);
-    grupo.style.flexGrow = doAno.length;
-    doAno.forEach(t => {
-      const b = cria('button', { type: 'button' }, cria('i'));
-      b.setAttribute('aria-label', [t[1], t[2], t[3], t[0]].filter(Boolean).join(', '));
-      b.titulo = t; fila.append(b); lancas.push(b);
-    });
-    grupo.append(fila, cria('span', { textContent: ano }));
-    campo.append(grupo);
-  }
-  const texto = t => [t[2], t[3], t[0]].filter(Boolean).join(' · ');
-  let ativa = -1, mexeu = false, visivel = false;
+  const placar = $('.placar'), PROVAS = ['Sumô', 'Resgate', 'Cabo de Guerra', 'Campeã geral'];
+  const grupos = PROVAS.map(prova => ({ prova, lista: TITULOS.filter(t => t[1].startsWith(prova)) })).filter(g => g.lista.length);
+  const maior = Math.max(...grupos.map(g => g.lista.length));
+  $('#total').textContent = TITULOS.length;
 
-  function mostra(i) {
-    if (i === ativa || !lancas[i]) return;
-    lancas[ativa]?.classList.remove('ativa');
-    ativa = i;
-    lancas[i].classList.add('ativa');
-    revela(nome, lancas[i].titulo[1]);
-    onde.textContent = texto(lancas[i].titulo);
-    if (!mexeu) onda(i);
-  }
-  // centro pode ser quebrado: a onda acompanha o cursor entre uma lança e outra
-  const onda = centro => lancas.forEach((b, i) => b.style.setProperty('--p', Math.exp(-((i - centro) ** 2) / 5).toFixed(3)));
-  function segue(e) {
-    mexeu = true;
-    let melhor = 0, menor = Infinity, passo = 1;
-    lancas.forEach((b, i) => {
-      const r = b.getBoundingClientRect(), d = e.clientX - (r.left + r.width / 2);
-      if (Math.abs(d) < Math.abs(menor)) { menor = d; melhor = i; passo = r.width; }
-    });
-    onda(melhor + Math.max(-.5, Math.min(.5, menor / passo)));
-    mostra(melhor);
-  }
-  campo.addEventListener('pointermove', segue);
-  campo.addEventListener('pointerdown', segue);
-  lancas.forEach((b, i) => {
-    b.addEventListener('focus', () => { if (b.matches(':focus-visible')) { mexeu = true; mostra(i); onda(i); } });
-    b.addEventListener('keydown', e => {
-      const para = { ArrowRight: i + 1, ArrowLeft: i - 1 }[e.key];
-      if (para !== undefined) { e.preventDefault(); lancas[para]?.focus(); }
-    });
+  // o mesmo título vencido em vários anos vira uma linha só
+  const junta = lista => {
+    const linhas = new Map();
+    for (const [ano, prova, onde, lugar] of lista) {
+      const chave = [prova, onde, lugar].join('|');
+      if (!linhas.has(chave)) linhas.set(chave, { prova, onde, lugar, anos: [] });
+      linhas.get(chave).anos.push(ano);
+    }
+    return [...linhas.values()].sort((a, b) => b.anos.length - a.anos.length || b.anos.at(-1) - a.anos.at(-1));
+  };
+
+  const blocos = grupos.map(({ prova, lista }, i) => {
+    const botao = cria('button', { type: 'button', id: `prova-${i}` }, cria('span', { textContent: prova }), cria('b', { textContent: lista.length }));
+    botao.setAttribute('aria-controls', `lista-${i}`);
+    botao.style.setProperty('--parte', lista.length / maior);
+    const ul = cria('ul', {}, ...junta(lista).map(l => cria('li', {},
+      cria('strong', { textContent: l.prova }), cria('span', { textContent: `${l.onde}. ${l.lugar}` }), cria('time', { textContent: l.anos.join(' ') }))));
+    const painel = cria('div', { className: 'lista', id: `lista-${i}` }, ul);
+    const bloco = cria('div', { className: 'prova' }, cria('h3', {}, botao), painel);
+    botao.addEventListener('click', () => abre(bloco.classList.contains('aberta') ? -1 : i));
+    return bloco;
   });
-  campo.addEventListener('pointerleave', () => { onda(ativa); mexeu = false; });
-
-  // as lanças se apresentam sozinhas até alguém mexer
-  total.textContent = TITULOS.length;
-  aoVer(campo, v => { visivel = v; if (v) campo.classList.add('visto'); });
-  setInterval(() => { if (visivel && !mexeu && !calmo && !campo.contains(document.activeElement)) mostra((ativa + 1) % lancas.length); }, 2600);
-  reserva(nome, TITULOS.map(t => t[1]));
-  reserva(onde, TITULOS.map(texto));
-  mostra(lancas.length - 2);
+  function abre(i) {
+    blocos.forEach((b, k) => {
+      b.classList.toggle('aberta', k === i);
+      $('button', b).setAttribute('aria-expanded', k === i);
+      $('.lista', b).inert = k !== i;
+    });
+  }
+  placar.append(...blocos);
+  abre(0);
+  aoVer(placar, v => { if (v) placar.classList.add('visto'); });
 })();
