@@ -8,10 +8,12 @@ medidos na logo (1063 x 1400 px) e levados para a chapa. A crista é um bloco s�
 
 Gera em assets/:
   capacete.bin  metade (x >= 0) do casco e da crista. Para cada peça: vértices e índices em uint32; por
-                vértice, posição (3 int16, /32767*1.3), normal (3 int16), u (int16, /32767*1.6), oclusão e
-                face externa (uint8); índices em uint16, completados até múltiplo de 4 bytes.
-  placas.webp   casco. Distância até a borda, positiva dentro: R tom claro, G placa, B lasca de luz.
-  crista.webp   lado da crista. R vermelho vivo, G fora dos cortes pretos.
+                vértice, posição (3 int16, /32767*1.4), normal (3 int16), u (int16, /32767*1.6), oclusão e
+                face (uint8: 0 dentro, 128 corte, 255 fora); índices em uint16, completados até múltiplo de 4 bytes.
+  placas.webp   casco: R tom claro e B metal cinza (distância até a borda, positiva dentro), G altura.
+  crista.webp   lado da crista: R vermelho vivo e B fora dos cortes (distância até a borda), G altura.
+Cor e altura são independentes: a sombra pintada da logo fica no mesmo nível da chapa. Só têm relevo a
+máscara e os arcos (para fora) e os furos, o vinco da sobrancelha e os cortes da crista (para dentro).
 """
 import numpy as np
 from PIL import Image, ImageDraw
@@ -48,7 +50,7 @@ def perfil(*v):   # tabela fina e suavizada: o reflexo não quebra entre um trec
     return curva_suave(t, f)
 MEIA = perfil(.20, .275, .355, .405, .430, .442, .445, .445)
 FRENTE = perfil(.74, .725, .695, .655, .615, .590, .575, .575)
-TRAS = perfil(.62, .60, .56, .485, .455, .470, .485, .485)
+TRAS = perfil(.52, .52, .51, .480, .455, .470, .485, .485)
 MEIO, CUME = .06, .565
 
 def raio(x, y, z):
@@ -115,28 +117,49 @@ arco2 = placa([(356, 370), (430, 356), (520, 351), (620, 371), (710, 430), (768,
 nuca = area([(1.20, .30), (1.30, .44), (1.60, .46), (1.60, -.71), (1.5, -.66), (1.40, -.44), (1.31, -.585), (1.22, -.36), (1.29, -.08)])
 nuca_clara = area([(1.33, .40), (1.60, .42), (1.60, -.30), (1.52, -.05), (1.49, -.42), (1.42, .02), (1.38, -.20)])
 
-folga = np.maximum(-abertura, corpo) + .004
+folga = np.maximum(-abertura, corpo) + .008          # beira preta nos recortes
 tudo = np.maximum(tira(une(mascara, tempora, arco1, arco2, nuca), olho_escuro, furos, risco), folga)
-claro = np.maximum(une(testa, bochecha, tempora_clara, arco1, arco2, nuca_clara), tudo)
-lasca = np.maximum(luz_borda, tudo)
+claro = np.maximum(une(testa, bochecha, luz_borda, tempora_clara, arco1, arco2, nuca_clara), tudo)
 byte = lambda v: np.clip(np.round(127.5 - v * 5000), 0, 255).astype(np.uint8)
-Image.fromarray(np.dstack([byte(claro), byte(tudo), byte(lasca)])).save('assets/placas.webp', lossless=True)
+rampa = lambda d, larg: np.clip(-d / larg, 0, 1)
+# a chapa do rosto, sem as pontas pretas: elas são pintura e não entram no relevo
+rosto = une(placa([(None, 488), (216, 490), (262, 540), (345, 612), (470, 680), (540, 708), (558, 780), (546, 836), (572, 884), (630, 944), (668, 1082), (236, 1400), (None, 1400)]), abertura)
+friso = une(arco1, arco2)
+altura = .42 + .58 * rampa(rosto, .014)                                       # degrau da máscara sobre o casco
+altura = np.maximum(altura, .42 + .46 * np.sqrt(1 - (1 - rampa(friso, .022)) ** 2))   # arcos roliços
+altura = altura - .50 * rampa(olho_escuro, .010)                              # vinco da sobrancelha
+altura = np.where(furos < .004, .42 * (1 - rampa(furos - .004, .010)), altura)        # furos
+altura = nd.gaussian_filter(altura, 1.5)
+Image.fromarray(np.dstack([byte(claro), np.round(altura * 255).astype(np.uint8), byte(tudo)])).save('assets/placas.webp', lossless=True)
 
 # crista: contorno, cortes e labaredas no plano do lado
 ESC = 640
-CL, CA = int(1.72 * ESC), int(1.90 * ESC)            # z de -.92 a .80, y de -.86 a 1.04
-lado_px = lambda X, Y: (((.055 - (X - 530) / 650) / SEN + .92) * ESC, (1.04 - (690 - Y) / 650) * ESC)
-plano = lambda pts: area(pts, CL, CA, lado_px, em=ESC)
-contorno = plano([(196, 88), (325, 68), (470, 66), (560, 82), (640, 108), (707, 146), (790, 215), (850, 288), (886, 350), (916, 440), (933, 540), (933, 620), (920, 700), (902, 780), (892, 880), (902, 990), (942, 1090), (1004, 1198), (930, 1138), (868, 1062), (832, 980), (806, 900), (800, 830), (790, 640), (740, 470), (640, 380), (500, 340), (330, 345), (322, 318)])
+CL, CA = int(2.20 * ESC), int(2.30 * ESC)            # z de -1.15 a 1.05, y de -1.05 a 1.25
+def lado_px(X, Y):
+    z, y = (.055 - (X - 530) / 650) / SEN, (690 - Y) / 650 - .05
+    k = 1 + .34 * max(np.hypot(z, y) - .52, 0) / np.hypot(z, y)      # crista mais alta e mais aberta
+    return (z * k + 1.15) * ESC, (1.20 - y * k) * ESC
+plano = lambda pts: area(fecha(pts).tolist(), CL, CA, lado_px, em=ESC)
+contorno = plano([(196, 88), (325, 68), (470, 66), (560, 82), (640, 108), (707, 146), (790, 215), (850, 288), (886, 350), (916, 440), (933, 540), (933, 620), (920, 700), (902, 780), (892, 880), (902, 990), (942, 1090), (1004, 1198), (930, 1138), (868, 1062), (832, 980), (806, 900), (796, 830), (790, 640), (740, 470), (640, 380), (500, 340), (330, 345), (322, 318)])
 cortes = une(*[plano(q) for q in ([(316, 40), (343, 134), (334, 40)], [(459, 40), (471, 158), (485, 40)], [(712, 110), (668, 208), (740, 134)], [(900, 330), (838, 376), (910, 350)], [(312, 142), (380, 288), (388, 345), (350, 345)], [(426, 130), (436, 345), (466, 345)], [(700, 222), (628, 345), (660, 350), (668, 300)], [(824, 314), (700, 392), (742, 404)], [(884, 458), (780, 474), (790, 498)], [(892, 514), (800, 509), (804, 532)], [(908, 716), (838, 632), (820, 650), (838, 666), (870, 680)], [(848, 880), (838, 930), (880, 1060), (938, 1134), (896, 1050), (862, 970)])])
 chamas = plano([(355, 316), (375, 285), (386, 212), (400, 275), (418, 290), (431, 215), (437, 305), (462, 302), (477, 220), (487, 292), (505, 232), (518, 285), (545, 215), (540, 285), (570, 244), (572, 300), (588, 310), (618, 262), (610, 322), (650, 330), (724, 266), (712, 312), (742, 318), (722, 350), (790, 330), (742, 396), (796, 392), (772, 410), (840, 441), (800, 440), (824, 466), (803, 494), (850, 468), (888, 513), (820, 528), (860, 545), (920, 602), (845, 572), (884, 630), (840, 640), (838, 660), (865, 690), (880, 760), (874, 880), (890, 1000), (940, 1105), (1004, 1198), (870, 1080), (760, 920), (700, 600), (500, 420)])
-Image.fromarray(np.dstack([byte(tira(contorno, cortes, chamas)), byte(-cortes), byte(contorno)])).save('assets/crista.webp', lossless=True)
+# entalhes de verdade no contorno, onde os cortes chegam à borda
+contorno = nd.gaussian_filter(tira(contorno, *[plano(q) for q in ([(300, 20), (341, 112), (352, 20)], [(445, 20), (471, 128), (500, 20)], [(712, 90), (682, 180), (756, 134)], [(915, 318), (858, 368), (925, 362)])]), 2)
+vivo = tira(contorno, cortes, chamas)
+zz, yy = np.meshgrid((np.arange(CL) + .5) / ESC - 1.15, 1.20 - (np.arange(CA) + .5) / ESC)
+leque = np.arctan2(yy, zz + .10) * 60 + 1.2 * np.sin(np.hypot(yy, zz) * 9)
+fios = .5 + .32 * np.sin(leque * .95 + 1.3 * np.sin(leque * .31)) + .18 * np.sin(leque * 2.1)
+altura = nd.gaussian_filter(rampa(-cortes, .020) * (.91 + .09 * fios), 1.2)
+Image.fromarray(np.dstack([byte(vivo), np.round(altura * 255).astype(np.uint8), byte(-cortes)])).save('assets/crista.webp', lossless=True)
+
+ressalto = nd.gaussian_filter(.026 * rampa(rosto, .016) + .010 * rampa(friso, .016), 4)
 
 def chapa(mapa, u, y):
     return nd.map_coordinates(mapa, [((TOPO - y) * PX - .5).ravel(), (u * PX - .5).ravel()], order=1, mode='nearest').reshape(u.shape)
 
 def pecas(x, y, z):
     f, u = casca(x, y, z)
+    f = f - chapa(ressalto, u, y)                        # só a máscara e os arcos saem do casco
     s = smax(f, -f - CHAPA, .024)
     s = smax(s, -chapa(abertura, u, y), .026)
     s = smax(s, chapa(corpo, u, y), .026)
@@ -144,17 +167,17 @@ def pecas(x, y, z):
     fi = np.arctan2(y - .05, z)
     fi = np.where(fi < -np.pi / 2, fi + 2 * np.pi, fi)
     pontas = np.maximum(.72 - fi, fi - 3.95) * .5
-    t = smax(smax(np.abs(x) - .052, np.abs(f - .02) - .045, .02), pontas, .03)
+    t = smax(smax(np.abs(x) - .052, np.abs(f - .02) - .045, .008), pontas, .008)
     return s, t, f, u
 def campo(x, y, z):
     s, t, _, _ = pecas(x, y, z)
-    return -smax(-s, -t, .02)
+    return -smax(-s, -t, .006)
 
 def bloco(x, y, z):
     """Crista: fina na raiz, larga no alto e em ponta na cauda."""
-    d = nd.map_coordinates(contorno, [((1.04 - y) * ESC - .5).ravel(), ((z + .92) * ESC - .5).ravel()], order=1, mode='nearest').reshape(x.shape)
-    alto = np.clip((np.hypot(y - .05, z) - .55) / .42, 0, 1)
-    t = (.052 + .070 * alto) * np.clip((y + .84) / .75, .04, 1)
+    d = nd.map_coordinates(contorno, [((1.25 - y) * ESC - .5).ravel(), ((z + 1.15) * ESC - .5).ravel()], order=1, mode='nearest').reshape(x.shape)
+    alto = np.clip((np.hypot(y - .05, z) - .55) / .58, 0, 1)
+    t = (.050 + .085 * alto) * np.clip((y + 1.0) / .85, .04, 1)
     return smax(d, (np.abs(x) - t) * .95, .016)
 
 def malha(campo, vol, eixos):
@@ -163,7 +186,12 @@ def malha(campo, vol, eixos):
     meio = v[:, 0] < 1e-6
     def grad(p, h=2.5e-3):
         return np.stack([campo(*(p + d).T) - campo(*(p - d).T) for d in np.eye(3) * h], 1) / (2 * h)
-    for _ in range(5):                                   # assenta os vértices na superfície exata
+    a, b = np.concatenate([tri[:, [0, 1]], tri[:, [1, 2]], tri[:, [2, 0]]]).T
+    grau = np.bincount(a, minlength=len(v)) + np.bincount(b, minlength=len(v))
+    for k in range(9):                                   # espalha os vértices por igual e assenta na superfície exata
+        if k < 6:
+            viz = np.stack([np.bincount(a, v[b, e], len(v)) + np.bincount(b, v[a, e], len(v)) for e in range(3)], 1) / grau[:, None]
+            v = np.where(meio[:, None], v, .4 * v + .6 * viz)
         g = grad(v); g[meio, 0] = 0
         v -= g * (campo(*v.T) / np.maximum((g ** 2).sum(1), .2))[:, None].clip(-.01, .01)
     n = grad(v); n[meio, 0] = 0
@@ -173,9 +201,11 @@ def malha(campo, vol, eixos):
     v[meio, 0] = 0
     return v, n, tri
 
-eixos = [np.arange(0, .56, CELULA), np.arange(-1.12, 1.08, CELULA), np.arange(-.96, .90, CELULA)]
+eixos = [np.arange(0, .56, CELULA), np.arange(-1.12, 1.26, CELULA), np.arange(-1.15, 1.05, CELULA)]
 grade = np.meshgrid(*eixos, indexing='ij')
-volumes = [campo(*grade), bloco(*grade)]
+volumes = [np.ones(grade[0].shape), bloco(*grade)]
+ix = np.ix_(np.ones(len(eixos[0]), bool), eixos[1] < .72, np.abs(eixos[2]) < .88)   # o casco só ocupa esta parte
+volumes[0][ix] = campo(*(g[ix] for g in grade))
 cheio = nd.gaussian_filter((np.minimum(*volumes) < 0).astype(np.float32), .5)
 def oclusao(v, n):
     """Quanto do céu cada ponto enxerga."""
@@ -194,11 +224,11 @@ with open('assets/capacete.bin', 'wb') as arq:
     for nome, forma, vol in [('casco', campo, volumes[0]), ('crista', bloco, volumes[1])]:
         v, n, tri = malha(forma, vol, eixos)
         s, t, f, u = pecas(*v.T)
-        externa = np.clip((f + .012) / .009, 0, 1) * (t > s + .01) if nome == 'casco' else np.ones(len(v))
+        externa = np.where(t < s + .01, .5, .5 * np.clip((f + CHAPA - .004) / .008, 0, 1) + .5 * np.clip((f + .012) / .009, 0, 1)) if nome == 'casco' else np.ones(len(v))
         print(nome, len(v), 'vértices', len(tri), 'triângulos')
         assert len(v) < 65536
         d = np.zeros(len(v), dtype=[('p', '<i2', 3), ('n', '<i2', 3), ('u', '<i2'), ('ao', 'u1'), ('f', 'u1')])
-        d['p'] = np.round(v / 1.3 * 32767); d['n'] = np.round(n * 32767); d['u'] = np.round(u / 1.6 * 32767)
+        d['p'] = np.round(v / 1.4 * 32767); d['n'] = np.round(n * 32767); d['u'] = np.round(u / 1.6 * 32767)
         d['ao'] = np.round(oclusao(v, n) * 255); d['f'] = np.round(externa * 255)
         np.array([len(v), tri.size], '<u4').tofile(arq); d.tofile(arq); tri.astype('<u2').tofile(arq)
         if tri.size % 2: arq.write(bytes(2))
