@@ -45,35 +45,45 @@ const ANOS = [
     frase: 'Temporada nova, com a vaga no mundial da Grécia já garantida.', feitos: [] }
 ];
 
-// A história em capítulos. O mapa acompanha: `quadro` é o que aparece ([oeste, sul, leste, norte], em graus),
-// `destaque` pinta estados (código do IBGE) ou países (sigla) e `rota` liga os lugares, na ordem.
 const LUGARES = {
-  catole: ['Catolé do Rocha', -37.747, -6.344], joaopessoa: ['João Pessoa', -34.88, -7.12], rn: ['Rio Grande do Norte', -36.7, -5.75],
-  salvador: ['Salvador', -38.5, -12.97], goiania: ['Goiânia', -49.25, -16.68], cajazeiras: ['Cajazeiras', -38.557, -6.89],
-  saopaulo: ['São Paulo', -46.63, -23.55], santiago: ['Santiago', -70.65, -33.45], maranhao: ['Maranhão', -44.3, -2.6],
-  ceara: ['Fortaleza', -38.54, -3.75], grecia: ['Grécia', 23.7, 38]
+  catole: ['Catolé do Rocha', -37.747, -6.344], cajazeiras: ['Cajazeiras', -38.557, -6.89],
+  salvador: ['Salvador', -38.5, -12.97], goiania: ['Goiânia', -49.25, -16.68], saopaulo: ['São Paulo', -46.63, -23.55],
+  santiago: ['Santiago', -70.65, -33.45], maranhao: ['Maranhão', -44.3, -2.6], grecia: ['Grécia', 23.7, 38]
 };
+
+const TJR = 'Torneio Juvenil de Robótica', OBR = 'Olimpíada Brasileira de Robótica', ITR = 'International Tournament of Robots';
+
+// A história em paradas. Critério: só competições nacionais e internacionais, além do começo e da próxima viagem.
+// Estaduais e regionais ficam nos Títulos e no Hall da Fama. Toda parada tem os mesmos campos.
+// `quadro` é o que o mapa mostra ([oeste, sul, leste, norte], em graus), `destaque` são as regiões em preto.
 const HISTORIA = [
-  { ano: '2019', titulo: 'Um estudante e um professor', quadro: [-39, -8.5, -34.6, -5.7], destaque: [], rota: ['catole', 'joaopessoa'],
-    texto: 'No IFPB de Catolé do Rocha, Ian Andrade, do 1º ano, é o primeiro capitão da Ares, ao lado do professor Alexsandro Trindade, que prepara equipes no campus desde 2017. Na estreia, em João Pessoa, vêm o 3º lugar na regional da Olimpíada Brasileira de Robótica e o prêmio de Melhor Escola Pública na final estadual.' },
-  { ano: '2022', titulo: 'A volta depois da pandemia', quadro: [-39.4, -8.6, -34.4, -4.5], destaque: [], rota: ['catole'],
-    texto: 'Depois de dois anos de pandemia, a Ares recomeça em Catolé do Rocha, com uma formação nova. As provas são online, e delas saem os primeiros títulos: Sumô 1,5 kg no International Tournament of Robots e na etapa nacional do Torneio Juvenil de Robótica. Na OBR, vem o pódio estadual.' },
-  { ano: '2023', titulo: 'Do 10º lugar ao título', quadro: [-47, -18.6, -33.5, -2], destaque: ['24', '29'], rota: ['rn', 'catole', 'joaopessoa', 'salvador'],
-    texto: 'Três estudantes do interior do Rio Grande do Norte cruzam a divisa para estudar em Catolé do Rocha. A equipe treina até nas férias. Na OBR, fecha a primeira rodada em 10º lugar e sai de João Pessoa campeã da Paraíba. Na final nacional, em Salvador, termina em 8º lugar.',
-    fala: 'Conseguimos compreender que a vitória só vem com muita batalha e esforço, e que persistir é o mais importante.', quem: 'Tomás Freitas, ao Portal IFPB' },
-  { ano: '2024', titulo: 'Bicampeã e quarta do Brasil', quadro: [-56, -21, -33, -1], destaque: ['52'], rota: ['catole', 'joaopessoa', 'goiania'],
-    texto: 'A Ares repete o título estadual e chega à final nacional da OBR, em Goiânia. Volta com o 4º lugar, o prêmio de Divulgação Científica e a convocação para a Super Regional das Américas e para a RoboCup.',
-    fala: 'Eles treinavam manhã, tarde e noite, mesmo na greve eles iam.', quem: 'Alexsandro Trindade, treinador' },
-  { ano: '2025', titulo: 'A mudança para Cajazeiras', quadro: [-62, -30, -33, 1], destaque: ['35'], rota: ['catole', 'cajazeiras', 'saopaulo'],
-    texto: 'A Ares troca de cidade e estreia pelo campus de Cajazeiras com o título paraibano de sumô. Em São Paulo, é vice-campeã nacional e garante a vaga para o torneio internacional no Chile.' },
-  { ano: '2026', titulo: 'Três títulos no Chile', quadro: [-84, -46, -32, 6], destaque: ['CHL', '21', '23'], rota: ['cajazeiras', 'santiago', 'maranhao', 'ceara'],
-    texto: 'Em Santiago, a Ares vence três provas do International Tournament of Robots. Depois vêm o ouro na Liga Nacional de Robótica, no Maranhão, com a vaga para o mundial, e o ouro no CONNEPI, em Fortaleza.' },
-  { ano: 'Grécia', titulo: 'O próximo ponto do mapa', quadro: [-88, -42, 46, 60], destaque: ['GRC'], rota: ['cajazeiras', 'grecia'], falta: true,
-    texto: 'A vaga no mundial está garantida. Falta a viagem.', chamada: 'Leve a Ares à Grécia' }
+  { ano: '2019', parada: 'Catolé do Rocha', feito: 'O começo', prova: 'IFPB de Catolé do Rocha',
+    texto: 'Ian Andrade e o professor Alexsandro Trindade formam a primeira Ares.',
+    quadro: [-39, -8.5, -34.6, -5.7], destaque: [], rota: ['catole'] },
+  { ano: '2022', parada: 'Online', feito: '2 títulos', prova: `${ITR} e final nacional do ${TJR}, online`,
+    texto: 'Os primeiros da história, no Sumô 1,5 kg, sem sair de casa.',
+    quadro: [-42, -10.6, -33, -3], destaque: [], rota: ['catole'] },
+  { ano: '2023', parada: 'Salvador', feito: '8º do Brasil', prova: `Final nacional da ${OBR}`,
+    texto: 'No mesmo ano, a Ares vence a Paraíba pela primeira vez.',
+    quadro: [-47, -18.6, -33.5, -2], destaque: ['29'], rota: ['catole', 'salvador'] },
+  { ano: '2024', parada: 'Goiânia', feito: '4º do Brasil', prova: `Final nacional da ${OBR}`,
+    texto: 'Bicampeã paraibana, a equipe volta com a convocação para a RoboCup.',
+    quadro: [-56, -21, -33, -1], destaque: ['52'], rota: ['catole', 'goiania'] },
+  { ano: '2025', parada: 'São Paulo', feito: 'Vice do Brasil', prova: `Final nacional do ${TJR}`,
+    texto: 'Já em Cajazeiras, a Ares garante a vaga para o torneio internacional no Chile.',
+    quadro: [-62, -30, -33, 1], destaque: ['35'], rota: ['cajazeiras', 'saopaulo'] },
+  { ano: '2026', parada: 'Santiago', feito: '3 títulos', prova: ITR,
+    texto: 'No Chile, vitórias no Sumô, no Resgate no Plano e no Resgate de Alto Risco.',
+    quadro: [-84, -46, -32, 6], destaque: ['CHL'], rota: ['cajazeiras', 'santiago'] },
+  { ano: '2026', parada: 'Maranhão', feito: 'Campeã nacional', prova: 'Liga Nacional de Robótica',
+    texto: 'O ouro no Sumô 1,5 kg vale a vaga no mundial.',
+    quadro: [-51, -13, -33, 1], destaque: ['21'], rota: ['cajazeiras', 'maranhao'] },
+  { ano: '2027', parada: 'Grécia', feito: 'Rumo ao mundial', prova: 'Próxima parada',
+    texto: 'A vaga está garantida. Falta a viagem.', chamada: 'Leve a Ares à Grécia',
+    quadro: [-66, -32, 42, 58], destaque: ['GRC'], rota: ['cajazeiras', 'grecia'], falta: true }
 ];
 
 // Um título por linha: [ano, modalidade, competição, lugar]
-const TJR = 'Torneio Juvenil de Robótica', OBR = 'Olimpíada Brasileira de Robótica', ITR = 'International Tournament of Robots';
 const TITULOS = [
   [2022, 'Sumô 1,5 kg', ITR, 'Online'],
   [2022, 'Sumô 1,5 kg', `${TJR}, etapa nacional`, 'Online'],
