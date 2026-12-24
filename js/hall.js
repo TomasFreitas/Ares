@@ -82,7 +82,9 @@
 
   function escreve(alvo, id) {
     const p = PESSOAS[id];
-    alvo.replaceChildren(cria('h3', { textContent: p.nome }), ...p.historia.map(t => cria('p', { textContent: t })));
+    alvo.replaceChildren(cria('h3', { textContent: p.nome }));
+    for (const [parte, rotulo] of [['antes', 'Antes'], ['ares', 'Na Ares'], ['hoje', 'Hoje']])
+      [p[parte] || []].flat().forEach((t, i) => alvo.append(cria('p', {}, ...(i ? [] : [cria('b', { textContent: rotulo }), ' ']), t)));
     if (p.fala) alvo.append(cria('blockquote', { textContent: `“${p.fala}”` }));
   }
 
