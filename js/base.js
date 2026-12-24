@@ -15,7 +15,7 @@ function revela(alvo, frase) {
 }
 
 // guarda a altura do texto mais longo, para a página não pular a cada troca
-function reserva(alvo, frases) {
+function reserva(alvo, frases, escreve = (c, f) => { c.textContent = f; }) {
   let largura = 0;
   const mede = () => {
     if (alvo.clientWidth === largura) return;
@@ -24,7 +24,7 @@ function reserva(alvo, frases) {
     c.removeAttribute('id'); c.setAttribute('aria-hidden', 'true');
     c.style.cssText = `position:absolute;visibility:hidden;pointer-events:none;min-height:0;width:${largura}px`;
     alvo.after(c);
-    alvo.style.minHeight = Math.max(...frases.map(f => (c.textContent = f, c.offsetHeight))) + 'px';
+    alvo.style.minHeight = Math.max(...frases.map(f => (escreve(c, f), c.offsetHeight))) + 'px';
     c.remove();
   };
   new ResizeObserver(mede).observe(alvo);

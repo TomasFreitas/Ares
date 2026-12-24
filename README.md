@@ -1,6 +1,6 @@
 # Team Ares
 
-Site do Team Ares, equipe de robótica do Sertão da Paraíba, 25 vezes campeã e classificada para o mundial na Grécia.
+Site do Team Ares, equipe de robótica do Sertão da Paraíba, 27 vezes campeã e classificada para o mundial na Grécia.
 
 ## O que tem
 
