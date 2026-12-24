@@ -11,7 +11,7 @@
       b.setAttribute('aria-label', [t[1], t[2], t[3], t[0]].filter(Boolean).join(', '));
       b.titulo = t; fila.append(b); lancas.push(b);
     });
-    grupo.append(fila, cria('span', { textContent: ano ?? 'Sertão' }));
+    grupo.append(fila, cria('span', { textContent: ano }));
     campo.append(grupo);
   }
   const texto = t => [t[2], t[3], t[0]].filter(Boolean).join(' · ');

@@ -69,7 +69,6 @@ h1{position:absolute;left:0;right:0;top:4%;text-align:center;font-size:min(50vw,
 .titulo-atual p{margin-top:16px;font-size:clamp(17px,1.5vw,21px);color:var(--aco)}
 .lancas{display:flex;gap:clamp(4px,1.6vw,28px);padding:0 var(--margem) 14px;touch-action:pan-y;user-select:none}
 .grupo{flex-basis:0;min-width:0;text-align:center}
-.grupo:last-child{min-width:46px}
 .grupo>span{display:block;padding-top:10px;border-top:2px solid #fff;font-size:15px;font-weight:700}
 .fila{display:flex;height:clamp(190px,36svh,340px)}
 .fila button{--p:0;position:relative;flex:1;min-width:0;height:100%}
@@ -108,9 +107,13 @@ h1{position:absolute;left:0;right:0;top:4%;text-align:center;font-size:min(50vw,
 
 /* Contato */
 #contato{display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:calc(100svh - 56px);padding:56px var(--margem) 44px;background:var(--sangue)}
-#contato h2{font-size:min(20vw,33svh);line-height:.98;letter-spacing:-.02em}
+#contato h2{font-size:min(18.5vw,33svh);line-height:.98;letter-spacing:-.02em}
+.chegada{display:grid;grid-template-columns:1fr 30%;gap:40px 60px;align-items:start}
+.marca-junto{padding-top:3.4vw}
+.marca-junto h3{font-size:clamp(28px,2.7vw,40px);margin-bottom:18px}
+.marca-junto li{padding:11px 0;border-top:1px solid #ffffff59;line-height:1.4}
 .apoio{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:36px 60px}
-.apoio p{max-width:30ch;font-size:clamp(19px,1.7vw,25px);font-weight:600;line-height:1.35}
+.apoio p{max-width:36ch;font-size:clamp(19px,1.7vw,25px);font-weight:600;line-height:1.35}
 .apoio ul{display:flex;flex-wrap:wrap;gap:12px}
 .apoio a{display:block;padding:17px 30px;background:#0a0a0b;font-size:18px;font-weight:700;transition:background .2s,color .2s}
 .apoio a:hover,.apoio a:focus-visible{background:#fff;color:#0a0a0b}
@@ -145,6 +148,7 @@ h1{position:absolute;left:0;right:0;top:4%;text-align:center;font-size:min(50vw,
   .manchetes a{grid-template-columns:1fr;gap:8px;padding-block:20px}
   .fonte{display:flex;justify-content:space-between}
   .manchetes q{display:none}
+  .chegada{grid-template-columns:1fr}
   #contato{min-height:80svh}
   .apoio ul{width:100%;flex-direction:column}
 }

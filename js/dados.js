@@ -16,10 +16,10 @@ const PESSOAS = {
 // `equipe` segue a ordem em que as pessoas aparecem, da esquerda para a direita.
 const ANOS = [
   { ano: 2019, equipe: ['ketellyn', 'alex', 'ian'],
-    frase: 'O começo, em Catolé do Rocha. A Ares estreia na Olimpíada Brasileira de Robótica e já sobe ao pódio.',
+    frase: 'Ian e Ketellyn abrem o caminho. A Ares estreia na Olimpíada Brasileira de Robótica e já sobe ao pódio.',
     feitos: ['3º lugar na etapa regional da OBR', 'Melhor Escola Pública na final estadual da OBR'] },
   { ano: 2022, equipe: ['alan', 'fernando', 'alex', 'tomas', 'iancarlos'],
-    frase: 'Uma nova geração assume o nome Ares e disputa os primeiros torneios internacionais, ainda online.',
+    frase: 'Três estudantes do interior do Rio Grande do Norte cruzam a divisa para estudar no IFPB de Catolé do Rocha. Nasce a formação que começa a vencer.',
     feitos: ['3º lugar na etapa estadual da OBR', '2º lugar na Viagem ao Centro da Terra, International Tournament of Robots', 'Vice-campeã na Viagem ao Centro da Terra, Torneio Juvenil de Robótica'] },
   { ano: 2023, equipe: ['alan', 'fernando', 'alex', 'tomas', 'raisla'],
     frase: 'Da 10ª posição na primeira rodada ao título estadual da OBR. O primeiro ano de campeã.',
@@ -62,8 +62,7 @@ const TITULOS = [
   [2026, 'Resgate de Alto Risco', ITR, 'Santiago, Chile'],
   [2026, 'Sumô 1,5 kg', 'Liga Nacional de Robótica', 'Maranhão'],
   [2026, 'Sumô 1,5 kg', 'CONNEPI', 'Ceará'],
-  // falta confirmar o ano deste
-  [null, 'Sumô 1,5 kg', 'Sumô Sertão Challenge', 'Cajazeiras, Paraíba']
+  [2026, 'Sumô 1,5 kg', 'Sumô Sertão Challenge', 'Cajazeiras, Paraíba']
 ];
 
 // A manchete é o título da matéria. `trecho` é citação literal; `quem`, o autor da fala (ou nada, se for do texto).
