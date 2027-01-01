@@ -20,7 +20,7 @@ const PESSOAS = {
       'Fernando entrou em 2022, pelo processo seletivo de robótica, no 1º ano do curso técnico em informática do IFPB de Catolé do Rocha.',
       'Foi o capitão em 2023 e 2024, os dois anos em que a equipe venceu a Paraíba na Olimpíada Brasileira de Robótica. Hoje segue no código: é ele quem ensina o robô a ler a pista e a decidir sozinho.'
     ] },
-  alan: { nome: 'Alan Brito', papel: 'Integrante', foto: 'assets/equipe/alan.webp?v=4',
+  alan: { nome: 'Alan Brito', papel: 'Integrante', foto: 'assets/equipe/alan.webp?v=5',
     ares: 'Alan competiu por três temporadas: a do pódio estadual, em 2022, e as duas em que a equipe chegou à final nacional da Olimpíada Brasileira de Robótica, em Salvador e em Goiânia.' },
   tomas: { nome: 'Tomás Freitas', papel: 'Engenheiro', foto: 'assets/equipe/tomas.webp?v=4',
     ares: [
